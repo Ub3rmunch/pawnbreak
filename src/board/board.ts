@@ -81,8 +81,6 @@ function brackets(x: number, y: number, colour: string): string {
 /** Flat square tints, one solid colour per mark and square colour (see-through orange on green turns muddy). */
 const TINTS = {
   move: { light: '#ffcf80', dark: '#e0a447' },   // where an arrow lands
-  target: { light: '#f7b3a8', dark: '#d98a6f' }, // aim here
-  hold: { light: '#ffffff', dark: '#a9c78f' },   // keep this square
 };
 const tint = (x: number, y: number, kind: keyof typeof TINTS, light: boolean) =>
   `<rect x="${x - 0.5}" y="${y - 0.5}" width="1" height="1" fill="${TINTS[kind][light ? 'light' : 'dark']}"/>`;
@@ -130,9 +128,8 @@ export function drawBoard(picture: Pick<BoardPicture, 'fen' | 'flip'> & Partial<
     lines += `<g class="arr" ${turn}>${arrow(centre(from), b)}</g>`;
     if (arrows.length > 1) over += `<g class="mk" ${turn}>${numberTag(b, i + 1)}</g>`; // numbered when there is more than one
   });
-  for (const [s, kind] of picture.marks ?? []) { // targets and holds show after the arrows
+  for (const [s, kind] of picture.marks ?? []) { // targets and holds show after the arrows: corner brackets only, no tint (Ahmed)
     const [x, y] = centre(s), turn = `style="--i:${arrows.length}"`;
-    under += `<g class="mk" ${turn}>${tint(x, y, kind, isLight(s))}</g>`;
     over += `<g class="mk" ${turn}>${brackets(x, y, kind === 'target' ? 'var(--aim)' : 'var(--edge)')}</g>`;
   }
   const [fLow, fHigh] = (options.files ?? ['a', 'h']).map((f) => FILES.indexOf(f));
