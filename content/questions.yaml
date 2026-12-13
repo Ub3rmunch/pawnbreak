@@ -2,7 +2,7 @@
 # default: the answer picked before the user changes anything.
 questions:
   - id: centre
-    text: The d- and e-pawns are
+    text: The centre pawns are
     answers: ["Open", "Half-open", "Locked"]
     default: "Locked"
     pictures:   # files b-g, ranks 3-6 are shown; your pawns (mine) at the bottom; marks = red ring

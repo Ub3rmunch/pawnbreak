@@ -24,6 +24,9 @@ describe('rich plan text', () => {
   it('colours an ownerless piece by who has it', () => {
     expect(richText('the d-pawn', { fen: '4k3/8/8/3p4/8/8/8/4K3 w - - 0 1', youAreBlack: false })).toContain('#pbP');
   });
+  it('lights up the centre pawns', () => {
+    expect(squares(richText('your centre pawns', ctx))[0].split(' ').sort()).toEqual(['d5', 'e6']);
+  });
   it('makes no links when the board on screen is another one', () => {
     expect(squares(richText('the c-file', { ...ctx, links: false }))).toEqual([]);
   });

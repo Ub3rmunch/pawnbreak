@@ -1,7 +1,7 @@
 # Plan "open-c-rooks". See README.md, "How to add a plan".
 id: open-c-rooks
 verdict: >-
-  Put your rooks on the open c-file
+  Put your rooks on the open file
 why: >-
   Open files are the roads into their camp; the side that owns one
   gets in first.

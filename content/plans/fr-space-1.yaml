@@ -1,14 +1,14 @@
 # Plan "fr-space-1". See README.md, "How to add a plan".
 id: fr-space-1
 verdict: >-
-  Use your extra room on the kingside: push your f-pawn and bring
-  pieces toward their king
+  Use your extra room on the kingside: push the pawn beside your king
+  and bring pieces toward their king
 why: >-
   Your chain points at their king's side, so you have more room there.
-  Pushing the f-pawn opens a line at their king.
+  Pushing that pawn opens a line at their king.
 wait_if: >-
-  they are hitting your d-pawn with everything: defend the base of
-  your chain first
+  they are hitting your centre pawns with everything: defend the base
+  of your chain first
 evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   A textbook plan from structure books (Flores Rios, Chess

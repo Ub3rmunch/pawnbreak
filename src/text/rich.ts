@@ -65,6 +65,7 @@ function filePawn(ctx: TextContext, file: string, owner: Owner, plural: boolean)
 const PATTERN = new RegExp([
   /(?<pairOwner>\b(?:your|their)\s+)?(?<f1>\b[a-h])- and (?<f2>[a-h])-pawns\b/.source,
   /(?<pawnOwner>\b(?:your|their)\s+)?(?<pf>\b[a-h])-pawn(?<pfPlural>s)?\b/.source,
+  /(?<cpOwner>\b(?:your|their)\s+)?(?<cpWord>\b(?:lone\s+)?centre\s+)pawn(?<cpPlural>s)?\b/.source,
   /\b(?:the\s+)?(?<file>[a-h])-file\b/.source,
   /\b(?<rank>[1-8])(?:st|nd|rd|th) rank\b/.source,
   /(?<pieceOwner>\b(?:your|their|my)\s+(?:\w+\s+)?)?\b(?<piece>king|queen|rook|bishop|knight|pawn)(?<plural>s)?\b(?![-\s]?side|'s\s+side)/.source,
@@ -81,6 +82,10 @@ export function richText(text: string, ctx: TextContext): string {
       out += esc(g.pairOwner ?? '') + filePawn(ctx, g.f1, owner, false) + ' and ' + filePawn(ctx, g.f2, owner, false);
     } else if (g.pf) {
       out += esc(g.pawnOwner ?? '') + filePawn(ctx, g.pf, ownerOf(g.pawnOwner?.trim()), !!g.pfPlural);
+    } else if (g.cpWord) { // "your centre pawns": the pawns on the two middle files
+      const owner = ownerOf(g.cpOwner?.trim());
+      const picture = icon('P', colourFor(ctx, 'P', owner, 'de'), g.cpPlural ? 'pawns' : 'pawn', !!g.cpPlural);
+      out += esc(g.cpOwner ?? '') + term(esc(g.cpWord) + picture, piecesOn(ctx, 'P', owner, 'de'), ctx);
     } else if (g.file) {
       out += term(esc(m[0]), fileSquares(g.file.toLowerCase()), ctx);
     } else if (g.rank) {

@@ -11,7 +11,7 @@ test('opens and finds plans with the network off', async ({ page, context }) => 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Stuck? Pick the phase.' })).toBeVisible();
   await tile(page, 'Middlegame').click();
-  await tile(page, 'Locked e-pawns').click();
+  await tile(page, 'Locked centre pawns').click();
   await expect(page.locator('.idea.on .v')).toContainText('reroute');
   expect(await page.evaluate(() => document.fonts.check('850 20px Archivo'))).toBe(true);
 });

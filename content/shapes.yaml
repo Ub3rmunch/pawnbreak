@@ -2,7 +2,7 @@
 # mine / theirs: the pawns in the picture, White's view. Each side lists its plans, best first (1 to 3).
 
 - id: iqp
-  label: Lone d-pawn
+  label: Lone centre pawn
   mine: a2 b2 d4 f2 g2 h2
   theirs: a7 b7 e6 f7 g7 h7
   spot: >-
@@ -11,15 +11,15 @@
   sides:
     - id: iqp-own
       label: "The lone pawn is mine"
-      context: "Your lone d-pawn"
+      context: "Your lone centre pawn"
       plans: [iqp-own-1, open-c-rooks]
     - id: iqp-vs
       label: "The lone pawn is theirs"
-      context: "Their lone d-pawn"
+      context: "Their lone centre pawn"
       plans: [iqp-vs-1, open-c-rooks]
 
 - id: carl
-  label: c-file against c+d
+  label: Open file against two pawns
   mine: a2 b2 d4 e3 f2 g2 h2
   theirs: a7 b7 c6 d5 f7 g7 h7
   spot: >-
@@ -28,16 +28,16 @@
     exchange.
   sides:
     - id: carl-min
-      label: "I have the open c-file"
-      context: "You have the c-file, they have c+d"
+      label: "I have the open file"
+      context: "You have the open file, they have two pawns"
       plans: [carl-min-1, weak-pawn-aim]
     - id: carl-maj
-      label: "They have the open c-file"
-      context: "You have c+d, they have the c-file"
+      label: "They have the open file"
+      context: "You have two pawns, they have the open file"
       plans: [carl-maj-1]
 
 - id: fr
-  label: Chain d+e, middle
+  label: Centre chain, halfway
   mine: a2 b2 c2 d4 e3 f2 g2 h2
   theirs: a7 b7 c7 d5 e4 f7 g7 h7
   spot: >-
@@ -54,7 +54,7 @@
       plans: [fr-space-1]
 
 - id: kid
-  label: Chain d+e, deep
+  label: Centre chain, deep
   mine: a2 b2 c2 d3 e4 f2 g2 h2
   theirs: a7 b7 c7 d4 e5 f7 g7 h7
   spot: >-
@@ -88,7 +88,7 @@
       plans: [sic-w-1]
 
 - id: span
-  label: Locked e-pawns
+  label: Locked centre pawns
   mine: a2 b2 c3 d3 e4 f2 g2 h2
   theirs: a7 b7 c7 d6 e5 f7 g7 h7
   spot: >-
@@ -97,5 +97,5 @@
   sides:
     - id: span
       label: ""
-      context: "Locked e-pawns"
+      context: "Locked centre pawns"
       plans: [span-1]

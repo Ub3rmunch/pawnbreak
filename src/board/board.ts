@@ -14,6 +14,8 @@ export interface BoardOptions {
   highlight?: Square[];
   /** CSS class of the <svg>: "bd" for plan boards, "pic" for small pictures. */
   className?: string;
+  /** Show file letters and rank numbers in the edge squares (the big plan board). */
+  coords?: boolean;
   /** true when the words next to the picture already say it all (an answer button): screen readers skip it. */
   decorative?: boolean;
 }
@@ -92,6 +94,22 @@ function arrow(a: number[], b: number[]): string {
     `<polygon class="head" points="${head}" fill="var(--you)"/>`;
 }
 
+/** Letters along the bottom row and numbers down the left column, in the square's opposite colour,
+ *  as on chess.com, so "the c-file" or "the 7th rank" can be found on the board. */
+function coordinates(flip: boolean, low: number, high: number, pos: (s: Square) => [number, number]): string {
+  const label = (s: Square, text: string, corner: 'tl' | 'br') => {
+    const [x, y] = pos(s);
+    const fill = squareColour(s) === 'var(--cream)' ? 'var(--sq)' : 'var(--cream)';
+    const [tx, ty, anchor] = corner === 'tl' ? [x + 0.06, y + 0.2, 'start'] : [x + 0.94, y + 0.95, 'end'];
+    return `<text x="${tx}" y="${ty}" font-size=".19" font-weight="700" fill="${fill}" text-anchor="${anchor}" font-family="'Atkinson Hyperlegible',sans-serif" aria-hidden="true">${text}</text>`;
+  };
+  const leftFile = flip ? 'h' : 'a', bottomRank = flip ? high : low;
+  let out = '';
+  for (let r = low; r <= high; r++) out += label(leftFile + r, String(r), 'tl');
+  for (const f of FILES) out += label(f + bottomRank, f, 'br');
+  return `<g class="coords">${out}</g>`;
+}
+
 /** A small flat tag with the arrow's number, in the top-left corner of the square it points to. */
 const numberTag = (b: number[], n: number) =>
   `<rect x="${b[0] - 0.5}" y="${b[1] - 0.5}" width=".3" height=".3" fill="var(--edge)"/>` +
@@ -121,6 +139,7 @@ export function drawBoard(picture: Pick<BoardPicture, 'fen' | 'flip'> & Partial<
     const [x, y] = pos(s);
     pieces += `<use href="#p${code}" x="${x}" y="${y}" width="1" height="1"/>`;
   }
+  if (options.coords) over += coordinates(picture.flip, low, high, pos); // above the pieces: they sit in the corners
   const arrows = picture.arrows ?? [];
   arrows.forEach(([from, to], i) => {
     const b = centre(to), turn = `style="--i:${i}"`;

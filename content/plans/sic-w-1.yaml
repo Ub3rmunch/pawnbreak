@@ -1,13 +1,13 @@
 # Plan "sic-w-1". See README.md, "How to add a plan".
 id: sic-w-1
 verdict: >-
-  Take the square in front of their d-pawn: put a knight there and
-  keep the pawn stuck
+  Take the square in front of their centre pawn: put a knight there
+  and keep the pawn stuck
 why: >-
-  Their d-pawn is stuck behind that square. If it never moves it stays
-  weak, and no pawn can chase your knight away.
+  Their centre pawn is stuck behind that square. If it never moves it
+  stays weak, and no pawn can chase your knight away.
 wait_if: >-
-  they can push the d-pawn right now: stop it first
+  they can push that pawn right now: stop it first
 evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   A textbook plan from structure books (Flores Rios, Chess

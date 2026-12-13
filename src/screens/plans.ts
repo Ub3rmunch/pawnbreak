@@ -25,10 +25,10 @@ function boardPane(v: PlansView, p: Plan): string {
     const step = p.how[v.step];
     const steps = p.how.map((h, i) =>
       `<button class="step ${i === v.step ? 'on' : ''}" data-a="step" data-i="${i}">${drawBoard(h, h.text)}<span><b>${i + 1}.</b> ${richText(h.text, stepContext(h, p, false))}</span></button>`).join('');
-    return `<div class="frame">${drawBoard(step, step.text)}</div><p class="cap"><b>Step ${v.step + 1} of ${p.how.length}.</b> ${richText(step.text, stepContext(step, p))}</p>
+    return `<div class="frame">${drawBoard(step, step.text, { coords: true })}</div><p class="cap"><b>Step ${v.step + 1} of ${p.how.length}.</b> ${richText(step.text, stepContext(step, p))}</p>
     <div class="steps">${steps}</div>`;
   }
-  if (p.board) return `<div class="frame">${drawBoard(p.board, p.verdict)}</div>`;
+  if (p.board) return `<div class="frame">${drawBoard(p.board, p.verdict, { coords: true })}</div>`;
   if (v.source.kind === 'shape') {
     // No worked board yet: show the user's pawn shape instead.
     const { shape, index } = findSide(v.source.side, content);

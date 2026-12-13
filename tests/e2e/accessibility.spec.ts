@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => { await openApp(page); });
 
 test('home', async ({ page }) => { await noViolations(page); });
 test('middlegame', async ({ page }) => { await tile(page, 'Middlegame').click(); await noViolations(page); });
-test('side sheet', async ({ page }) => { await tile(page, 'Middlegame').click(); await tile(page, 'Lone d-pawn').click(); await noViolations(page); });
+test('side sheet', async ({ page }) => { await tile(page, 'Middlegame').click(); await tile(page, 'Lone centre pawn').click(); await noViolations(page); });
 test('questions', async ({ page }) => { await tile(page, 'Middlegame').click(); await tile(page, 'None of these').click(); await noViolations(page); });
 test('endgame', async ({ page }) => { await tile(page, 'Endgame').click(); await tile(page, 'I have one').click(); await noViolations(page); });
 test('plans', async ({ page }) => { await openStoryboard(page, 'Early middlegame: a shape you know'); await noViolations(page); });

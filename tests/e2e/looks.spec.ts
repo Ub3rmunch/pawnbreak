@@ -16,7 +16,7 @@ test('middlegame shapes', async ({ page }) => {
 
 test('side sheet', async ({ page }) => {
   await tile(page, 'Middlegame').click();
-  await tile(page, 'c-file against c+d').click();
+  await tile(page, 'Open file against two pawns').click();
   await shot(page, 'side-sheet');
 });
 

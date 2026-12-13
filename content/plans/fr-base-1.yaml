@@ -1,8 +1,8 @@
 # Plan "fr-base-1". See README.md, "How to add a plan".
 id: fr-base-1
 verdict: >-
-  Hit the base of their pawn chain with your c-pawn, then hit the head
-  with your f-pawn
+  Hit the base of their pawn chain with a queenside pawn, then hit its
+  head with the pawn beside your king
 why: >-
   A pawn chain is only as strong as its base; once it falls, the front
   pawns lose their support.

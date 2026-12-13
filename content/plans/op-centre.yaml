@@ -1,7 +1,8 @@
 # Plan "op-centre": opening idea 1. See README.md, "How to add a plan".
 id: op-centre
 verdict: >-
-  Start with a centre pawn: push your e-pawn or d-pawn two squares
+  Start with a centre pawn: push one of your two middle pawns two
+  squares
 why: >-
   A centre pawn takes space where the game is fought, and it opens lines
   for your bishop and queen.
