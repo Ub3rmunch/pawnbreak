@@ -5,6 +5,8 @@
 /* Key hints sit on the name row, bottom right, so they never cover a picture or a board. */
 .tile kbd{position:absolute;bottom:14px;right:12px}
 .tile:has(> kbd) .name{padding-right:34px}
+/* Centred tiles (pieces, endgame options): keep the name centred by padding both sides the same. */
+.pct:has(> kbd) .name,.eg .tile:has(> kbd) .name,.eopt:has(> kbd) .name{padding-inline:34px}
 .tile .name{font-family:Archivo,sans-serif;font-stretch:85%;font-weight:800;font-size:var(--fs-l);line-height:1.1}
 .home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px}
 .home .tile{min-height:clamp(190px,28vw,280px);justify-content:flex-end;padding:20px}
