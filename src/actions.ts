@@ -61,18 +61,16 @@ export function act(action: string, d: Data = {}): void {
     case 'middlegame': clock.start(); go({ name: 'middlegame' }); break;
     case 'endgame': clock.start(); go({ name: 'endgame', passer: 'None', pieces: noPieces() }); break;
     case 'history': go({ name: 'history' }); break;
-    case 'checklist': go({ name: 'checklist', step: 0, answers: content.checklist.steps.map(() => null) }); break;
+    case 'checklist': go({ name: 'checklist', answers: content.checklist.steps.map(() => null) }); break;
 
-    // "Before you move". "No" goes straight on; "yes" shows what to do, then "next" goes on.
+    // "Before you move": answer a question (data-i), or the first one not answered yet (keys Y and N).
     case 'check': {
-      if (v.name !== 'checklist' || v.step >= v.answers.length) break;
-      v.answers[v.step] = d.v === 'yes';
-      if (d.v === 'no') v.step++;
+      if (v.name !== 'checklist') break;
+      const i = d.i !== undefined ? Number(d.i) : v.answers.indexOf(null);
+      if (i >= 0 && i < v.answers.length) v.answers[i] = d.v === 'yes';
       break;
     }
-    case 'check-next': if (v.name === 'checklist') v.step = Math.min(v.step + 1, v.answers.length); break;
-    case 'check-step': if (v.name === 'checklist') v.step = Number(d.i); break;
-    case 'check-restart': if (v.name === 'checklist') Object.assign(v, { step: 0, answers: v.answers.map(() => null) }); break;
+    case 'check-restart': if (v.name === 'checklist') v.answers = v.answers.map(() => null); break;
 
     case 'shape': { // a shape tile: one side opens plans, two sides ask which side first
       const shape = content.shapes[Number(d.i)];

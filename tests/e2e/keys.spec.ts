@@ -102,22 +102,19 @@ test('opening: O opens the ideas, number keys pick one, M on the last goes to Mi
   await expect(page.getByRole('heading', { name: 'Which shape are your pawns in?' })).toBeVisible();
 });
 
-test('before you move: C, N skips on, Y shows what to do, Enter goes on, the end says you need a plan', async ({ page }) => {
+test('before you move: all questions on one page; Y and N answer the next open one, R clears', async ({ page }) => {
   await page.keyboard.press('c');
-  await expect(page.locator('.ck h2')).toContainText('last move');
+  const q = page.locator('.ckq');
+  await expect(q).toHaveCount(4);
   await page.keyboard.press('n');
-  await expect(page.locator('.ck .ckn')).toHaveText('Question 2 of 4');
   await page.keyboard.press('y');
-  await expect(page.locator('.todo')).toContainText('Move it, guard it');
-  await page.keyboard.press('Enter');
-  await expect(page.locator('.ck .ckn')).toHaveText('Question 3 of 4');
-  await page.keyboard.press('ArrowLeft');
-  await expect(page.locator('.ck .ckn')).toHaveText('Question 2 of 4');
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('n');
-  await page.keyboard.press('n');
-  await expect(page.locator('.ck.end')).toContainText('Deal with what you found first');
+  await expect(q.nth(1).locator('.todo')).toContainText('Move it, guard it');
+  await expect(q.nth(0).locator('.todo')).toHaveCount(0);
+  await expect(page.locator('.ckend')).toHaveCount(0); // not all answered yet
+  await q.nth(3).getByRole('button', { name: 'No' }).click(); // any question can be answered by tapping
+  await page.keyboard.press('n'); // the next open one is question 3
+  await expect(page.locator('.ckend')).toContainText('Deal with what you found first');
   await page.keyboard.press('r');
   for (const k of ['n', 'n', 'n', 'n']) await page.keyboard.press(k);
-  await expect(page.locator('.ck.end')).toContainText('You need a plan');
+  await expect(page.locator('.ckend')).toContainText('You need a plan');
 });

@@ -1,4 +1,5 @@
-// "Before you move": one yes/no question at a time. A yes shows what to do.
+// "Before you move": every question on one page, so it can be scanned at a glance.
+// Answering shows more: a yes opens what to do. "How to check" opens on request.
 // It ends on "you need a plan" and links nowhere else, on purpose.
 import { content } from '../content.ts';
 import { esc } from '../html.ts';
@@ -6,44 +7,34 @@ import type { View } from '../state.ts';
 
 type ChecklistView = Extract<View, { name: 'checklist' }>;
 
-/** The row of dots at the top: one per question plus the end. Each jumps to its question. */
-function pips(v: ChecklistView): string {
-  const { steps } = content.checklist;
-  const dot = (i: number, label: string) => {
-    const a = v.answers[i];
-    const state = i === v.step ? 'cur' : a === true ? 'yes' : a === false ? 'no' : '';
-    const said = a === true ? ', yes' : a === false ? ', no' : '';
-    return `<button class="pip ${state}" data-a="check-step" data-i="${i}" aria-label="${esc(label + said)}" ${i === v.step ? 'aria-current="step"' : ''}>${i < steps.length ? i + 1 : '✓'}</button>`;
+function question(v: ChecklistView, i: number): string {
+  const s = content.checklist.steps[i], answer = v.answers[i];
+  const next = v.answers.indexOf(null) === i; // the keys Y and N answer this one
+  const yn = (val: 'yes' | 'no') => {
+    const on = answer === (val === 'yes');
+    const key = next ? ` <kbd>${val === 'yes' ? 'Y' : 'N'}</kbd>` : '';
+    return `<button class="${on ? 'on' : ''}" aria-pressed="${on}" data-a="check" data-i="${i}" data-v="${val}">${val === 'yes' ? 'Yes' : 'No'}${key}</button>`;
   };
-  return `<nav class="pips" aria-label="Questions">${steps.map((_, i) => dot(i, `Question ${i + 1}`)).join('<i></i>')}<i></i>${dot(steps.length, 'End')}</nav>`;
+  const state = answer === true ? 'yes' : answer === false ? 'no' : next ? 'next' : '';
+  const todo = answer === true ? `<div class="todo"><b>Do this:</b> ${esc(s.yes)}</div>` : '';
+  return `<li class="ckq ${state}">
+    <div class="ckrow"><span class="n">${i + 1}</span><h2 id="q-${s.id}">${esc(s.ask)}</h2>
+      <div class="seg ckyn" role="group" aria-labelledby="q-${s.id}">${yn('yes')}${yn('no')}</div></div>
+    <details><summary>How to check</summary><ul class="look">${s.look.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
+    ${todo}</li>`;
 }
 
-function question(v: ChecklistView): string {
-  const { steps } = content.checklist;
-  const s = steps[v.step], answer = v.answers[v.step];
-  const yn = (val: 'yes' | 'no', key: string) =>
-    `<button class="${answer === (val === 'yes') ? 'on' : ''}" aria-pressed="${answer === (val === 'yes')}" data-a="check" data-v="${val}">${val === 'yes' ? 'Yes' : 'No'} <kbd>${key}</kbd></button>`;
-  const todo = answer === true
-    ? `<div class="todo" role="status"><b>Do this:</b> ${esc(s.yes)}</div>
-       <div class="gorow"><button class="go" data-a="check-next">${v.step + 1 < steps.length ? 'Next question' : 'Finish'} <kbd>Enter</kbd></button></div>`
-    : '';
-  return `<div class="ck"><p class="ckn">Question ${v.step + 1} of ${steps.length}</p>
-  <h2>${esc(s.ask)}</h2>
-  <ul class="look">${s.look.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
-  <div class="seg ckyn">${yn('yes', 'Y')}${yn('no', 'N')}</div>${todo}</div>`;
-}
-
+/** Shown once every question has an answer. */
 function ending(v: ChecklistView): string {
-  const { steps, end, found } = content.checklist;
-  const yesSteps = steps.filter((_, i) => v.answers[i] === true);
-  const e = yesSteps.length ? found : end;
-  const list = yesSteps.length ? `<ul class="look">${yesSteps.map((s) => `<li>${esc(s.yes)}</li>`).join('')}</ul>` : '';
-  return `<div class="ck end"><h2>${esc(e.title)}</h2>${list}<p class="big">${esc(e.text)}</p>
-  <div class="acts"><button class="ghost" data-a="check-restart">Check again <kbd>R</kbd></button></div></div>`;
+  if (v.answers.includes(null)) return '';
+  const { end, found } = content.checklist;
+  const e = v.answers.includes(true) ? found : end;
+  return `<div class="ckend" role="status"><h2>${esc(e.title)}</h2><p class="big">${esc(e.text)}</p>
+  <button class="ghost" data-a="check-restart">Check again <kbd>R</kbd></button></div>`;
 }
 
 export function checklistScreen(v: ChecklistView): string {
   const { title, lead, steps } = content.checklist;
-  return `<h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p>${pips(v)}
-  ${v.step < steps.length ? question(v) : ending(v)}`;
+  return `<h1>${esc(title)}</h1><p class="lead">${esc(lead)}</p>
+  <ol class="cklist">${steps.map((_, i) => question(v, i)).join('')}</ol>${ending(v)}`;
 }

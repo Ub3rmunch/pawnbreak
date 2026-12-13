@@ -30,9 +30,8 @@ export type View =
       secs: number | null;            // seconds from picking the phase to here (debug)
     }
   | { name: 'history' }
-  // "Before you move": `step` is the open question (steps.length = the last screen);
-  // `answers` holds yes (true) / no (false) per question. Moving between questions adds no history entry.
-  | { name: 'checklist'; step: number; answers: (boolean | null)[] };
+  // "Before you move": all questions on one page; `answers` holds yes (true) / no (false) / not yet (null).
+  | { name: 'checklist'; answers: (boolean | null)[] };
 
 /** A side sheet on top of the screen: pick your side of a shape, or answer an endgame group's question. */
 export type Sheet =

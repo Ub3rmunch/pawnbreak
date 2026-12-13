@@ -60,14 +60,10 @@ export function handleKey(e: KeyboardEvent): boolean {
     case 'questions':
       if (k === 'enter' && !onButton) { act('show-answers'); return true; }
       return false;
-    case 'checklist': {
-      const last = v.step >= v.answers.length;
-      if (!last && (k === 'y' || k === 'n')) { act('check', { v: k === 'y' ? 'yes' : 'no' }); return true; }
-      if (!last && v.answers[v.step] !== null && (k === 'arrowright' || (k === 'enter' && !onButton))) { act('check-next'); return true; }
-      if (k === 'arrowleft' && v.step > 0) { act('check-step', { i: String(v.step - 1) }); return true; }
-      if (last && k === 'r') { act('check-restart'); return true; }
+    case 'checklist': // Y and N answer the next open question; R clears all
+      if (k === 'y' || k === 'n') { act('check', { v: k === 'y' ? 'yes' : 'no' }); return true; }
+      if (k === 'r') { act('check-restart'); return true; }
       return false;
-    }
     case 'plans': {
       const plan = content.plans[v.ids[v.index]];
       if (k >= '1' && k <= '9' && v.ids[Number(k) - 1]) { act('pick', { i: String(Number(k) - 1) }); return true; }

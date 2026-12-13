@@ -23,7 +23,7 @@ test('before you move', async ({ page }) => {
   await tile(page, 'Before you move').click();
   await page.keyboard.press('y');
   await noViolations(page);
-  for (const k of ['Enter', 'n', 'n', 'n']) await page.keyboard.press(k);
+  for (const k of ['n', 'n', 'n']) await page.keyboard.press(k);
   await noViolations(page);
 });
 test('history', async ({ page }) => {
