@@ -1,32 +1,36 @@
-/* Colours, type and header. The colour names are used everywhere: change a colour here. */
-:root{color-scheme:dark;--felt:#4e6e3c;--felt2:#456334;--slab:#25291f;--slab2:#30352a;--rule:#40473a;--ink:#f3f2e8;--mute:#bcc2b1;--cream:#eeeed2;--sq:#769656;--you:#ff9f1a;--aim:#ef5148;--edge:#141a0f}
+/* Colours, type and header. The colour and size names are used everywhere: change them here. */
+:root{color-scheme:dark;--felt:#4e6e3c;--felt2:#456334;--slab:#25291f;--slab2:#30352a;--rule:#40473a;--ink:#f3f2e8;--mute:#bcc2b1;--cream:#eeeed2;--sq:#769656;--you:#ff9f1a;--aim:#ef5148;--edge:#141a0f;
+  /* Type scale: use only these sizes. Body text is m; small print s; tiny labels xs. */
+  --fs-xs:13px;--fs-s:15px;--fs-m:17px;--fs-l:19px;--fs-xl:clamp(21px,1.8vw,25px);--fs-2xl:clamp(28px,3vw,36px);--fs-3xl:clamp(38px,5vw,56px);
+  /* The three phases' colours (home tiles): morning, noon, evening of a game. */
+  --opening:#f6cf57;--middlegame:#ff9f1a;--endgame:#f2836b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--felt);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+body{margin:0;background:var(--felt);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 button{font:inherit;color:inherit;cursor:pointer;border-radius:3px}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
 h1,h2,h3,.word{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:82%;font-weight:850;letter-spacing:.005em}
-h1{font-size:clamp(38px,5.4vw,60px);line-height:1;margin:0 0 10px}
-h2{font-size:clamp(28px,3.4vw,40px);line-height:1.02;margin:0 0 8px}
-h3{font-size:22px;line-height:1.1;margin:0}
-.lead{margin:0 0 22px;font-size:18px;color:#e4ead9;max-width:60ch}
+h1{font-size:var(--fs-3xl);line-height:1;margin:0 0 10px}
+h2{font-size:var(--fs-2xl);line-height:1.02;margin:0 0 8px}
+h3{font-size:var(--fs-xl);line-height:1.1;margin:0}
+.lead{margin:0 0 22px;font-size:var(--fs-l);color:#e4ead9;max-width:60ch}
 kbd{font:700 12px 'Atkinson Hyperlegible',sans-serif;border:1px solid #5d6653;border-bottom-width:2px;border-radius:3px;padding:0 6px;color:var(--mute);background:var(--slab)}
 @media (pointer:coarse){kbd,.keys{display:none}}
 header{display:flex;align-items:center;gap:8px 18px;padding:12px max(16px,4vw);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0}
 .brand svg{width:34px;height:34px;display:block}
-.brand .word{font-size:26px;line-height:1}
-.trail{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1;font-size:16px;color:#dfe7d3}
+.brand .word{font-size:var(--fs-xl);line-height:1}
+.trail{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:1;font-size:var(--fs-s);color:#dfe7d3}
 .trail button{background:none;border:0;padding:8px 2px;min-height:44px;color:var(--cream);text-decoration:underline;text-decoration-color:#9fb38a;text-underline-offset:4px}
 .trail button:hover{text-decoration-color:var(--cream)}
 @media(max-width:700px){.trail{order:3;flex-basis:100%}}
 .navr{display:flex;gap:2px;margin-left:auto;align-items:center}
-.navr button{background:none;border:0;color:#e4ead9;font-size:16px;padding:8px 12px;min-height:44px}
+.navr button{background:none;border:0;color:#e4ead9;font-size:var(--fs-s);padding:8px 12px;min-height:44px}
 .navr button:hover,.navr button.on{background:var(--felt2);color:#fff}
 .timer{font-variant-numeric:tabular-nums;color:var(--cream);font-weight:700;background:var(--slab);padding:4px 8px;border-radius:3px}
 main{flex:1;width:100%;padding:18px max(16px,4vw) 40px;max-width:1280px;margin:0 auto}
-.dbgt{font-size:13px!important;min-height:32px!important;padding:4px 10px!important;margin-left:6px;border:1px solid #9fb38a!important;color:var(--ink)!important}
+.dbgt{font-size:var(--fs-xs)!important;min-height:32px!important;padding:4px 10px!important;margin-left:6px;border:1px solid #9fb38a!important;color:var(--ink)!important}
 .dbgt[aria-pressed="true"]{background:var(--you)!important;color:#1d1406!important;border-color:var(--you)!important}
-.dbgbox select,.dbgbox button{font:inherit;font-size:14px;background:var(--slab);color:var(--ink);border:0;min-height:32px;padding:0 10px;max-width:220px;border-radius:3px;margin-left:6px}
+.dbgbox select,.dbgbox button{font:inherit;font-size:var(--fs-xs);background:var(--slab);color:var(--ink);border:0;min-height:32px;padding:0 10px;max-width:220px;border-radius:3px;margin-left:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .16s ease-out}@keyframes up{from{transform:translateY(20px)}}}

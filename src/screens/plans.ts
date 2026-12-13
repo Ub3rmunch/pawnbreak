@@ -11,9 +11,10 @@ import { sidePawns } from './middlegame.ts';
 type PlansView = Extract<View, { name: 'plans' }>;
 
 /** Text about the plan's own board (or no board: you play White). */
-const planContext = (p: Plan): TextContext => ({ fen: p.board?.fen, youAreBlack: !!p.board?.flip });
-const stepContext = (step: { fen: string }, p: Plan): TextContext => ({ fen: step.fen, youAreBlack: !!p.board?.flip });
-const rich = (text: string, p: Plan) => richText(text, planContext(p));
+// `links`: hover links only where the text's own board is the big one on screen.
+const planContext = (p: Plan, links = true): TextContext => ({ fen: p.board?.fen, youAreBlack: !!p.board?.flip, links });
+const stepContext = (step: { fen: string }, p: Plan, links = true): TextContext => ({ fen: step.fen, youAreBlack: !!p.board?.flip, links });
+const rich = (text: string, p: Plan, links = true) => richText(text, planContext(p, links));
 
 const EVIDENCE_LABEL: Record<Evidence, [string, string]> = {
   tested: ['Tested', '#7fd36b'], thin: ['Thin evidence', '#e9c53b'], untested: ['Untested', '#c9c3b4'], gap: ['No plan yet', '#ff8c84'],
@@ -23,7 +24,7 @@ function boardPane(v: PlansView, p: Plan): string {
   if (v.showHow && p.how) {
     const step = p.how[v.step];
     const steps = p.how.map((h, i) =>
-      `<button class="step ${i === v.step ? 'on' : ''}" data-a="step" data-i="${i}">${drawBoard(h, h.text)}<span><b>${i + 1}.</b> ${richText(h.text, stepContext(h, p))}</span></button>`).join('');
+      `<button class="step ${i === v.step ? 'on' : ''}" data-a="step" data-i="${i}">${drawBoard(h, h.text)}<span><b>${i + 1}.</b> ${richText(h.text, stepContext(h, p, false))}</span></button>`).join('');
     return `<div class="frame">${drawBoard(step, step.text)}</div><p class="cap"><b>Step ${v.step + 1} of ${p.how.length}.</b> ${richText(step.text, stepContext(step, p))}</p>
     <div class="steps">${steps}</div>`;
   }
@@ -40,8 +41,9 @@ function boardPane(v: PlansView, p: Plan): string {
 
 function planCard(v: PlansView, id: string, i: number): string {
   const p = content.plans[id];
-  const header = `<div class="hd"><span class="n">${i + 1}</span><span class="v">${rich(p.verdict, p)}</span></div>`;
-  if (i !== v.index) return `<button class="idea" data-a="pick" data-i="${i}">${header}</button>`;
+  const open = i === v.index;
+  const header = `<div class="hd"><span class="n">${i + 1}</span><span class="v">${rich(p.verdict, p, open)}</span></div>`;
+  if (!open) return `<button class="idea" data-a="pick" data-i="${i}">${header}</button>`;
 
   const seen = v.seenBefore[id] || 0;
   const shrunk = seen >= content.settings.shrinkAfter && !v.whyOpen; // seen often: show the verdict only

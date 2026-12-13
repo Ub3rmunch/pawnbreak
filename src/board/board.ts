@@ -21,16 +21,16 @@ export interface BoardOptions {
 /** Square colour follows the real square (a1 is dark), whichever side is at the bottom. */
 const squareColour = (s: Square) => ((FILES.indexOf(s[0]) + Number(s[1])) % 2 ? 'var(--sq)' : 'var(--cream)');
 
-/** The 3 corners of an arrow's head, and where its shaft stops, from one square centre to another. */
+/** An arrow from one square centre to another: where the shaft ends, and the 3 corners of its head.
+ *  The tip stops on the target square's centre; pieces are drawn on top, so they stay whole. */
 function arrowShape([x1, y1]: number[], [x2, y2]: number[]) {
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
-  const headWidth = 0.26, headLength = 0.4, tip = 0.12; // the tip stops short of the centre, so the piece stays visible
-  const tx = x2 - ux * tip, ty = y2 - uy * tip, bx = tx - ux * headLength, by = ty - uy * headLength;
+  const headWidth = 0.3, headLength = 0.42;
+  const bx = x2 - ux * headLength, by = y2 - uy * headLength;
   const f = (v: number) => v.toFixed(3);
   return {
-    start: [f(x1 + ux * 0.18), f(y1 + uy * 0.18)],
-    shaftEnd: [f(bx + ux * 0.05), f(by + uy * 0.05)],
-    head: [[tx, ty], [bx + nx * headWidth, by + ny * headWidth], [bx - nx * headWidth, by - ny * headWidth]].map((p) => p.map(f).join(',')).join(' '),
+    shaftEnd: [f(bx + ux * 0.02), f(by + uy * 0.02)],
+    head: [[x2, y2], [bx + nx * headWidth, by + ny * headWidth], [bx - nx * headWidth, by - ny * headWidth]].map((p) => p.map(f).join(',')).join(' '),
   };
 }
 
@@ -65,25 +65,39 @@ export function pawnFen(mine: Square[], theirs: Square[]): string {
   return rows.join('/') + ' w - - 0 1';
 }
 
-// Marks share one look: soft shadow (#pb-shade, defined in sprite.ts), rounded ends, see-through fills.
-// A target is a red glow under the piece plus a red ring over it, so the piece keeps its colours.
-const targetGlow = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r=".44" fill="var(--aim)" fill-opacity=".38"/>`;
-const ring = (x: number, y: number) =>
-  `<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="var(--aim)" stroke-width=".075" filter="url(#pb-shade)"/>`;
-const holdBox = (x: number, y: number) =>
-  `<rect x="${x - 0.42}" y="${y - 0.42}" width=".84" height=".84" rx=".1" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width=".06" stroke-dasharray=".14 .09" filter="url(#pb-shade)"/>`;
+// Marks are flat, like the rest of the design: no shadows, no see-through layers over pieces.
+// Everything but the corner brackets and number tags sits UNDER the pieces, so a piece is never covered.
+// Order on the board: squares, square tints, arrows, pieces, brackets and tags.
+// Each mark carries --i (its turn), so the CSS can draw the plan in order (see plans.css, "Board marks").
 
-function arrow(a: number[], b: number[], number: number | null): string {
-  const { start, shaftEnd, head } = arrowShape(a, b);
-  let out = `<g filter="url(#pb-shade)" opacity=".94"><line x1="${start[0]}" y1="${start[1]}" x2="${shaftEnd[0]}" y2="${shaftEnd[1]}" stroke="var(--you)" stroke-width=".17" stroke-linecap="round"/>` +
-    `<polygon points="${head}" fill="var(--you)" stroke="var(--you)" stroke-width=".06" stroke-linejoin="round"/></g>`;
-  if (number !== null) { // numbered when a picture has more than one arrow
-    const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
-    out += `<circle cx="${mx}" cy="${my}" r=".17" fill="var(--edge)" stroke="var(--you)" stroke-width=".04"/>` +
-      `<text x="${mx}" y="${my + 0.075}" font-size=".21" font-weight="800" text-anchor="middle" fill="var(--you)" font-family="Archivo,sans-serif">${number}</text>`;
-  }
-  return out;
+/** Four L-shaped corners just inside a square: "this square matters". Red = aim here, dark = keep it. */
+function brackets(x: number, y: number, colour: string): string {
+  const e = 0.08, l = 0.24; // inset from the square's edge, arm length
+  const corner = (cx: number, cy: number, sx: number, sy: number) =>
+    `M${cx + sx * l} ${cy}H${cx}V${cy + sy * l}`;
+  const d = [corner(x - .5 + e, y - .5 + e, 1, 1), corner(x + .5 - e, y - .5 + e, -1, 1), corner(x - .5 + e, y + .5 - e, 1, -1), corner(x + .5 - e, y + .5 - e, -1, -1)].join('');
+  return `<path d="${d}" fill="none" stroke="${colour}" stroke-width=".08" stroke-linecap="square"/>`;
 }
+/** Flat square tints, one solid colour per mark and square colour (see-through orange on green turns muddy). */
+const TINTS = {
+  move: { light: '#ffcf80', dark: '#e0a447' },   // where an arrow lands
+  target: { light: '#f7b3a8', dark: '#d98a6f' }, // aim here
+  hold: { light: '#ffffff', dark: '#a9c78f' },   // keep this square
+};
+const tint = (x: number, y: number, kind: keyof typeof TINTS, light: boolean) =>
+  `<rect x="${x - 0.5}" y="${y - 0.5}" width="1" height="1" fill="${TINTS[kind][light ? 'light' : 'dark']}"/>`;
+const isLight = (s: Square) => squareColour(s) === 'var(--cream)';
+
+function arrow(a: number[], b: number[]): string {
+  const { shaftEnd, head } = arrowShape(a, b);
+  return `<line class="shaft" pathLength="1" x1="${a[0]}" y1="${a[1]}" x2="${shaftEnd[0]}" y2="${shaftEnd[1]}" stroke="var(--you)" stroke-width=".2"/>` +
+    `<polygon class="head" points="${head}" fill="var(--you)"/>`;
+}
+
+/** A small flat tag with the arrow's number, in the top-left corner of the square it points to. */
+const numberTag = (b: number[], n: number) =>
+  `<rect x="${b[0] - 0.5}" y="${b[1] - 0.5}" width=".3" height=".3" fill="var(--edge)"/>` +
+  `<text x="${b[0] - 0.35}" y="${b[1] - 0.27}" font-size=".23" font-weight="800" text-anchor="middle" fill="var(--you)" font-family="Archivo,sans-serif">${n}</text>`;
 
 /** Draws a board. `label` is read out by screen readers. */
 export function drawBoard(picture: Pick<BoardPicture, 'fen' | 'flip'> & Partial<BoardPicture>, label: string, options: BoardOptions = {}): string {
@@ -95,7 +109,7 @@ export function drawBoard(picture: Pick<BoardPicture, 'fen' | 'flip'> & Partial<
   };
   const centre = (s: Square) => { const [x, y] = pos(s); return [x + 0.5, y + 0.5]; };
 
-  let squares = '', pieces = '', marks = '';
+  let squares = '', under = '', lines = '', pieces = '', over = '';
   for (let r = low; r <= high; r++) {
     for (let f = 0; f < 8; f++) {
       const s = FILES[f] + r, [x, y] = pos(s);
@@ -109,15 +123,21 @@ export function drawBoard(picture: Pick<BoardPicture, 'fen' | 'flip'> & Partial<
     const [x, y] = pos(s);
     pieces += `<use href="#p${code}" x="${x}" y="${y}" width="1" height="1"/>`;
   }
-  for (const [s, kind] of picture.marks ?? []) {
-    const [x, y] = centre(s);
-    if (kind === 'target') { squares += targetGlow(x, y); marks += ring(x, y); } else marks += holdBox(x, y);
-  }
   const arrows = picture.arrows ?? [];
-  arrows.forEach(([from, to], i) => { marks += arrow(centre(from), centre(to), arrows.length > 1 ? i + 1 : null); });
+  arrows.forEach(([from, to], i) => {
+    const b = centre(to), turn = `style="--i:${i}"`;
+    under += `<g class="mk" ${turn}>${tint(b[0], b[1], 'move', isLight(to))}</g>`;
+    lines += `<g class="arr" ${turn}>${arrow(centre(from), b)}</g>`;
+    if (arrows.length > 1) over += `<g class="mk" ${turn}>${numberTag(b, i + 1)}</g>`; // numbered when there is more than one
+  });
+  for (const [s, kind] of picture.marks ?? []) { // targets and holds show after the arrows
+    const [x, y] = centre(s), turn = `style="--i:${arrows.length}"`;
+    under += `<g class="mk" ${turn}>${tint(x, y, kind, isLight(s))}</g>`;
+    over += `<g class="mk" ${turn}>${brackets(x, y, kind === 'target' ? 'var(--aim)' : 'var(--edge)')}</g>`;
+  }
   const [fLow, fHigh] = (options.files ?? ['a', 'h']).map((f) => FILES.indexOf(f));
   const x0 = picture.flip ? 7 - fHigh : fLow, width = fHigh - fLow + 1; // the viewBox crops the files
-  return `<svg class="${options.className ?? 'bd'}" viewBox="${x0} 0 ${width} ${height}" data-flip="${picture.flip ? 1 : 0}" data-low="${low}" ${options.decorative ? 'aria-hidden="true"' : `role="img" aria-label="${esc(label || 'Board')}"`}>${squares}${pieces}${marks}</svg>`;
+  return `<svg class="${options.className ?? 'bd'}" viewBox="${x0} 0 ${width} ${height}" data-flip="${picture.flip ? 1 : 0}" data-low="${low}" ${options.decorative ? 'aria-hidden="true"' : `role="img" aria-label="${esc(label || 'Board')}"`}><g class="sqs">${squares}</g>${under}${lines}${pieces}${over}</svg>`;
 }
 
 /** A pawn-shape picture: ranks 2 to 7, your pawns at the bottom, optionally tinted orange. */
@@ -158,5 +178,5 @@ export function highlightSquares(svg: SVGSVGElement, squares: Square[]): void {
     const [x, y] = flip ? [7 - f, r - low] : [f, high - r];
     return `<rect x="${x}" y="${y}" width="1" height="1" fill="#ffe14d" fill-opacity=".55"/>`;
   }).join('');
-  svg.insertBefore(g, svg.querySelector('use')); // under the pieces
+  svg.querySelector('g.sqs')!.after(g); // right on the squares: under the marks and the pieces
 }

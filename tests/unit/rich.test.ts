@@ -12,8 +12,20 @@ describe('rich plan text', () => {
   it('finds their c-pawn, not yours', () => {
     expect(squares(richText('their c-pawn is weak', ctx))).toEqual(['c3']);
   });
-  it('finds your a- and b-pawns', () => {
-    expect(squares(richText('push your a- and b-pawns', ctx))[0].split(' ').sort()).toEqual(['a6', 'b5']);
+  it('splits "a- and b-pawns" into two links, each with a pawn picture', () => {
+    const html = richText('push your a- and b-pawns', ctx);
+    expect(squares(html)).toEqual(['a6', 'b5']);
+    expect(html.match(/#pbP/g)).toHaveLength(2);
+  });
+  it('draws the pawn in "d-pawn"', () => {
+    const html = richText('their c-pawn', ctx);
+    expect(html).toMatch(/c-<span class="tp">.*#pwP/);
+  });
+  it('colours an ownerless piece by who has it', () => {
+    expect(richText('the d-pawn', { fen: '4k3/8/8/3p4/8/8/8/4K3 w - - 0 1', youAreBlack: false })).toContain('#pbP');
+  });
+  it('makes no links when the board on screen is another one', () => {
+    expect(squares(richText('the c-file', { ...ctx, links: false }))).toEqual([]);
   });
   it('counts ranks from your side', () => {
     expect(squares(richText('Rook to the 7th rank', { youAreBlack: true }))).toEqual(['a2 b2 c2 d2 e2 f2 g2 h2']);

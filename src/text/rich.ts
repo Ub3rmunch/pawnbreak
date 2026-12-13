@@ -10,6 +10,8 @@ export interface TextContext {
   fen?: string;
   /** true when the user plays Black. */
   youAreBlack: boolean;
+  /** false: no hover links, because this text's board is not the one on screen (a closed plan card). */
+  links?: boolean;
 }
 
 const FILES = 'abcdefgh';
@@ -39,45 +41,57 @@ function icon(letter: string, colour: 'w' | 'b', label: string, plural: boolean)
   return `<span class="tp${plural ? ' many' : ''}">${plural ? one + one : one}<span class="sr">${esc(label)}</span></span>`;
 }
 
-function term(html: string, squares: string[]): string {
-  return squares.length ? `<span class="term" data-sq="${squares.join(' ')}">${html}</span>` : html;
+function term(html: string, squares: string[], ctx: TextContext): string {
+  return squares.length && ctx.links !== false ? `<span class="term" data-sq="${squares.join(' ')}">${html}</span>` : html;
+}
+
+/** Whose colour a piece word gets: the named owner's; with no owner, the side that has such pieces
+ *  in the position (yours if both or neither). */
+function colourFor(ctx: TextContext, letter: string, owner: Owner, files?: string): 'w' | 'b' {
+  const you = ctx.youAreBlack ? 'b' : 'w', them = ctx.youAreBlack ? 'w' : 'b';
+  if (owner !== 'any') return owner === 'them' ? them : you;
+  const theirs = piecesOn(ctx, letter, 'them', files).length, yours = piecesOn(ctx, letter, 'you', files).length;
+  return theirs && !yours ? them : you;
+}
+
+/** "d-pawn" -> "d-" + pawn picture, lit up as one link. */
+function filePawn(ctx: TextContext, file: string, owner: Owner, plural: boolean): string {
+  const f = file.toLowerCase();
+  const picture = icon('P', colourFor(ctx, 'P', owner, f), plural ? 'pawns' : 'pawn', plural);
+  return term(esc(file) + '-' + picture, piecesOn(ctx, 'P', owner === 'any' ? 'any' : owner, f), ctx);
 }
 
 // One pattern, tried left to right. Order inside matters: longer phrases first.
 const PATTERN = new RegExp([
   /(?<pairOwner>\b(?:your|their)\s+)?(?<f1>\b[a-h])- and (?<f2>[a-h])-pawns\b/.source,
-  /(?<pawnOwner>\b(?:your|their)\s+)?(?<pf>\b[a-h])-pawns?\b/.source,
+  /(?<pawnOwner>\b(?:your|their)\s+)?(?<pf>\b[a-h])-pawn(?<pfPlural>s)?\b/.source,
   /\b(?:the\s+)?(?<file>[a-h])-file\b/.source,
   /\b(?<rank>[1-8])(?:st|nd|rd|th) rank\b/.source,
   /(?<pieceOwner>\b(?:your|their|my)\s+(?:\w+\s+)?)?\b(?<piece>king|queen|rook|bishop|knight|pawn)(?<plural>s)?\b(?![-\s]?side|'s\s+side)/.source,
 ].join('|'), 'gi');
 
 export function richText(text: string, ctx: TextContext): string {
-  const you = ctx.youAreBlack ? 'b' : 'w', them = ctx.youAreBlack ? 'w' : 'b';
   let out = '', last = 0;
   for (const m of text.matchAll(PATTERN)) {
     const g = m.groups!, at = m.index!;
     out += esc(text.slice(last, at));
     last = at + m[0].length;
-    if (g.f1) {
+    if (g.f1) { // "your a- and b-pawns": two links, one per pawn
       const owner = ownerOf(g.pairOwner?.trim());
-      out += term(esc(m[0]), piecesOn(ctx, 'P', owner === 'any' ? 'you' : owner, g.f1 + g.f2));
+      out += esc(g.pairOwner ?? '') + filePawn(ctx, g.f1, owner, false) + ' and ' + filePawn(ctx, g.f2, owner, false);
     } else if (g.pf) {
-      const owner = ownerOf(g.pawnOwner?.trim());
-      out += term(esc(m[0]), piecesOn(ctx, 'P', owner, g.pf.toLowerCase()));
+      out += esc(g.pawnOwner ?? '') + filePawn(ctx, g.pf, ownerOf(g.pawnOwner?.trim()), !!g.pfPlural);
     } else if (g.file) {
-      out += term(esc(m[0]), fileSquares(g.file.toLowerCase()));
+      out += term(esc(m[0]), fileSquares(g.file.toLowerCase()), ctx);
     } else if (g.rank) {
       const n = Number(g.rank);
-      out += term(esc(m[0]), rankSquares(ctx.youAreBlack ? 9 - n : n));
+      out += term(esc(m[0]), rankSquares(ctx.youAreBlack ? 9 - n : n), ctx);
     } else {
       const lead = g.pieceOwner ?? '';
       const owner = ownerOf(lead.trim().split(/\s+/)[0]);
       const letter = PIECE_LETTER[g.piece.toLowerCase()];
-      const colour = owner === 'them' ? them : you;
-      const label = m[0].slice(lead.length);
-      const picture = icon(letter, colour, label, !!g.plural);
-      out += esc(lead) + term(picture, piecesOn(ctx, letter, owner === 'any' ? 'you' : owner));
+      const picture = icon(letter, colourFor(ctx, letter, owner), m[0].slice(lead.length), !!g.plural);
+      out += esc(lead) + term(picture, piecesOn(ctx, letter, owner), ctx);
     }
   }
   return out + esc(text.slice(last));
