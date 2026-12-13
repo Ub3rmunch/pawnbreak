@@ -1,0 +1,35 @@
+/* The plans screen: the list, the board pane and the how-steps. */
+.plans{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);grid-template-areas:"list board";gap:32px;align-items:start}
+@media(max-width:899px){.plans{grid-template-columns:minmax(0,1fr);grid-template-areas:"board" "list";gap:14px}}
+.blist{grid-area:list;display:flex;flex-direction:column;gap:2px}
+.bpane{grid-area:board;display:flex;flex-direction:column;align-items:center;gap:12px;position:sticky;top:12px}
+@media(max-width:899px){.bpane{position:static}}
+.frame{background:var(--edge);padding:6px;border-radius:3px;width:min(100%,calc(100vh - 150px),700px)}
+@media(max-width:899px){.frame{width:min(100%,540px)}}
+.bd{width:100%;display:block}
+.count{background:var(--cream);color:#1d2216;padding:12px 16px;font-size:16px;margin-bottom:10px}
+.idea{background:var(--slab);padding:16px 18px;display:flex;flex-direction:column;gap:10px;border:0;border-radius:0;text-align:left;width:100%}
+button.idea:hover{background:var(--slab2)}
+.idea .hd{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font:850 17px Archivo,sans-serif;background:var(--slab2);color:var(--mute);border-radius:2px}
+.idea.on{border-left:6px solid var(--you);padding-left:12px}
+.idea.on .n{background:var(--you);color:#1d1406}
+.idea .v{font-weight:700;font-size:17px;line-height:1.3}
+/* Longhands on purpose: the minifier turns "font: ... ; font-stretch: 82%" into a shorthand Chrome rejects. */
+.idea.on .v{font-family:Archivo,sans-serif;font-weight:850;font-size:clamp(23px,2.1vw,28px);line-height:1.08;font-stretch:82%}
+.why,.wait{margin:0;font-size:17px;line-height:1.5}
+.why b{color:#fff}
+.wait{color:#ffc9a6}
+.wait b{color:var(--you)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ghost{background:var(--slab2);border:0;min-height:46px;padding:0 16px;font-weight:700;color:var(--cream);display:inline-flex;align-items:center;gap:8px}
+.ghost:hover{background:#3a4033}
+.seen{font-size:15px;font-weight:700;color:var(--mute);margin:0}
+.dbg{font-size:14px;color:#9fd18c;margin:0}
+.cap{color:#e4ead9;font-size:16px;text-align:center;margin:0;max-width:560px}
+.cap b{color:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,700px)}
+.step{background:var(--slab);border:0;padding:6px;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:15px;line-height:1.3;box-shadow:inset 0 0 0 2px transparent}
+.step.on{box-shadow:inset 0 0 0 3px var(--you)}
+.step b{color:var(--you)}
+.keys{color:#dfe7d3;font-size:15px;margin:8px 0 0}
