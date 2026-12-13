@@ -1,0 +1,14 @@
+# Plan "fr-base-1". See README.md, "How to add a plan".
+id: fr-base-1
+verdict: >-
+  Hit the base of their pawn chain with your c-pawn, then hit the head
+  with your f-pawn
+why: >-
+  A pawn chain is only as strong as its base; once it falls, the front
+  pawns lose their support.
+wait_if: >-
+  the break opens lines toward your own king while it's uncastled
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 14 points more often in
+  this shape than in others.

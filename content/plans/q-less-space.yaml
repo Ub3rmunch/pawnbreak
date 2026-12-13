@@ -1,0 +1,16 @@
+# Plan "q-less-space". See README.md, "How to add a plan".
+id: q-less-space
+verdict: >-
+  Less space: keep the pawns by your king at home
+why: >-
+  Pawn moves by your king make holes their pieces can use.
+wait_if: >-
+  they have no pieces near your king
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held at first, then faded on a third sample: treat it as a hint.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r4rk1/2pqnppp/p1p5/8/3P1B2/2P2PP1/PP3K1P/R2QR3 b - - 0 16"
+  arrows: []
+  marks: [[f7, hold], [g7, hold], [h7, hold]]

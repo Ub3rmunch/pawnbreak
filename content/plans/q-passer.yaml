@@ -1,0 +1,18 @@
+# Plan "q-passer". See README.md, "How to add a plan".
+id: q-passer
+verdict: >-
+  Push your passed pawn, with a rook behind it
+why: >-
+  A passed pawn wants to run: each step ties down one more of their
+  pieces. A rook behind it gets stronger as it goes.
+wait_if: >-
+  their piece already sits on the square in front: bring a second
+  piece to back the push
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players did this 38% of the time in this case, against 3%
+  elsewhere.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "2r3k1/2r2pb1/4p1pB/1p1pP3/3P1QP1/q7/5RP1/5RK1 b - - 1 31"
+  arrows: [[b5, b4], [c8, b8]]

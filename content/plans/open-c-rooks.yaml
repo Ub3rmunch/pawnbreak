@@ -1,0 +1,16 @@
+# Plan "open-c-rooks". See README.md, "How to add a plan".
+id: open-c-rooks
+verdict: >-
+  Put your rooks on the open c-file
+why: >-
+  Open files are the roads into their camp; the side that owns one
+  gets in first.
+wait_if: >-
+  they already have two heavy pieces on it
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held on two smaller samples, not yet on the main test.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r4rk1/pb1q1ppp/1p3n2/2bp2B1/8/1QN3P1/PP2PPBP/R4RK1 b - - 1 13"
+  arrows: [[a8, c8]]

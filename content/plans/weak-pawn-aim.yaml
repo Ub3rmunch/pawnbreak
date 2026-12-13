@@ -1,0 +1,16 @@
+# Plan "weak-pawn-aim". See README.md, "How to add a plan".
+id: weak-pawn-aim
+verdict: >-
+  Aim your pieces at the weak pawn the push leaves behind
+why: >-
+  A pawn that can't be guarded by another pawn ties their pieces down.
+wait_if: >-
+  it is still guarded by a pawn: make the push first
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held on two smaller samples, not yet on the main test.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r2q1rk1/3bbpp1/p1n1pn1p/1p1p4/3P1B2/P1P2N1P/1P1N1PP1/1BRQK2R b K - 0 13"
+  arrows: [[c6, a5], [a5, c4]]
+  marks: [[c3, target]]

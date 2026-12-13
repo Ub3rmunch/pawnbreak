@@ -1,0 +1,17 @@
+# Plan "eg-their-passers". See README.md, "How to add a plan".
+id: eg-their-passers
+verdict: >-
+  Their passed pawns: get your king in front of them
+why: >-
+  A blocked passed pawn is just a weak pawn.
+wait_if: >-
+  you can win the pawn outright: take it
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players did this 54% of the time in this case, against 4%
+  elsewhere.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r2r4/6kp/p1Ppp1p1/1p6/1P6/P4R2/6PP/2R3K1 w - - 0 32"
+  arrows: [[g1, f2]]
+  marks: [[e6, target], [d6, target]]

@@ -1,0 +1,101 @@
+# The 6 pawn shapes on the middlegame screen, in screen order (keys 1 to 6).
+# mine / theirs: the pawns in the picture, White's view. Each side lists its plans, best first (1 to 3).
+
+- id: iqp
+  label: Lone d-pawn
+  mine: a2 b2 d4 f2 g2 h2
+  theirs: a7 b7 e6 f7 g7 h7
+  spot: >-
+    One side has a d-pawn with no pawn of its own on the c- or e-file.
+    Comes from Queen's Gambit, Caro-Kann Panov and some Sicilian lines.
+  sides:
+    - id: iqp-own
+      label: "The lone pawn is mine"
+      context: "Your lone d-pawn"
+      plans: [iqp-own-1, open-c-rooks]
+    - id: iqp-vs
+      label: "The lone pawn is theirs"
+      context: "Their lone d-pawn"
+      plans: [iqp-vs-1, open-c-rooks]
+
+- id: carl
+  label: c-file against c+d
+  mine: a2 b2 d4 e3 f2 g2 h2
+  theirs: a7 b7 c6 d5 f7 g7 h7
+  spot: >-
+    Both sides have a d-pawn face to face; one side has a c-pawn too,
+    the other has the open c-file. Common from the Queen's Gambit
+    exchange.
+  sides:
+    - id: carl-min
+      label: "I have the open c-file"
+      context: "You have the c-file, they have c+d"
+      plans: [carl-min-1, weak-pawn-aim]
+    - id: carl-maj
+      label: "They have the open c-file"
+      context: "You have c+d, they have the c-file"
+      plans: [carl-maj-1]
+
+- id: fr
+  label: Chain d+e, middle
+  mine: a2 b2 c2 d4 e3 f2 g2 h2
+  theirs: a7 b7 c7 d5 e4 f7 g7 h7
+  spot: >-
+    Two diagonal pawn chains lock into each other in the middle of the
+    board. Comes from the French and Advance Caro-Kann.
+  sides:
+    - id: fr-base
+      label: "Their chain points at me"
+      context: "Their chain points at you"
+      plans: [fr-base-1]
+    - id: fr-space
+      label: "My chain points at them"
+      context: "Your chain points at them"
+      plans: [gap-fr-space]
+
+- id: kid
+  label: Chain d+e, deep
+  mine: a2 b2 c2 d3 e4 f2 g2 h2
+  theirs: a7 b7 c7 d4 e5 f7 g7 h7
+  spot: >-
+    Like the middle chain, but one side's chain reaches deep into the
+    other camp. Comes from the King's Indian and some Old Indian lines.
+  sides:
+    - id: kid-base
+      label: "Their chain points at me"
+      context: "Their chain points at you"
+      plans: [kid-base-1, wing-pawns-point]
+    - id: kid-space
+      label: "My chain points at them"
+      context: "Your chain points at them"
+      plans: [gap-kid-space]
+
+- id: sic
+  label: d-pawn against c+e
+  mine: a3 b4 d3 e3 f2 g2 h2
+  theirs: a7 b7 c7 e5 f7 g7 h7
+  spot: >-
+    One side has a d-pawn and the half-open c-file; the other has c- and
+    e-pawns. The classic Sicilian shape.
+  sides:
+    - id: sic
+      label: "I have the d-pawn"
+      context: "You have d, they have c+e"
+      plans: [sic-1, hit-guarded-pawn]
+    - id: sic-w
+      label: "I have the c+e pawns"
+      context: "You have c+e, they have d"
+      plans: [gap-sic-w]
+
+- id: span
+  label: Locked e-pawns
+  mine: a2 b2 c3 d3 e4 f2 g2 h2
+  theirs: a7 b7 c7 d6 e5 f7 g7 h7
+  spot: >-
+    The e-pawns block each other and both d-pawns stay one step back.
+    Comes from the Spanish (Ruy Lopez) and Italian.
+  sides:
+    - id: span
+      label: ""
+      context: "Locked e-pawns"
+      plans: [span-1]

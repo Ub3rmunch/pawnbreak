@@ -1,0 +1,33 @@
+# Plan "carl-min-1". See README.md, "How to add a plan".
+id: carl-min-1
+verdict: >-
+  Minority attack: push your a- and b-pawns at their c-pawn, with a
+  rook on the c-file
+why: >-
+  Two pawns against three still pry the c-file open, and their c-pawn
+  is left alone and weak for the rest of the game.
+wait_if: >-
+  their pieces are heading for your king: make it safe first
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 19 points more often in
+  this shape than in others.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r2q1rk1/3bbpp1/p1n1pn1p/1p1p4/3P1B2/P1P2N1P/1P1N1PP1/1BRQK2R b K - 0 13"
+  arrows: [[a6, a5], [b5, b4], [a8, c8]]
+  marks: [[c3, target]]
+how:
+  - text: >-
+      Bring the a-pawn up to back the b-pawn.
+    fen: "r2q1rk1/3bbpp1/2n1pn1p/pp1pN3/3P1B2/P1P4P/1P1N1PP1/1BRQK2R b K - 1 14"
+    arrows: [[a6, a5]]
+  - text: >-
+      Rook to the c-file, then push the b-pawn into their c-pawn.
+    fen: "2rq1rk1/3bbpp1/2n1pn1p/p2pN3/1p1P1B2/P1P4P/1P1N1PP1/1BRQ1RK1 w - - 0 16"
+    arrows: [[a8, c8], [b5, b4]]
+  - text: >-
+      After the swaps their c-pawn stands alone: aim at it.
+    fen: "2rq1rk1/3bbpp1/2n1pn1p/3pN3/3P1B2/2P2N1P/5PP1/1BRQ1RK1 b - - 0 18"
+    arrows: [[c8, c3]]
+    marks: [[c3, target]]

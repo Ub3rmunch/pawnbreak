@@ -1,0 +1,19 @@
+# Plan "kid-base-1". See README.md, "How to add a plan".
+id: kid-base-1
+verdict: >-
+  Break with your f-pawn at the base of their chain, then bring rooks
+  behind it
+why: >-
+  Their chain points at your queenside. The f-pawn hits its base, and
+  the f-file opens a road to their king.
+wait_if: >-
+  the push leaves your king open to pieces that are already there
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 25 points more often in
+  this shape than in others.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r1b2rk1/2p2pp1/pp1p2np/3Pp1q1/1PP1P3/P2BR1PP/5QPN/4R1K1 b - - 1 22"
+  arrows: [[f7, f5]]
+  marks: [[e4, target]]

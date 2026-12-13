@@ -1,0 +1,12 @@
+# Plan "eg-bish-1". See README.md, "How to add a plan".
+id: eg-bish-1
+verdict: >-
+  Put your pawns on the other colour from your bishop, so they don't
+  block it
+why: >-
+  Pawns on the bishop's colour block it; on the other colour they
+  cover the squares the bishop can't.
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 22 points more often in
+  this shape than in others. Small sample.

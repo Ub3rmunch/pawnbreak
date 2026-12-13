@@ -1,0 +1,34 @@
+# Plan "mate-q". See README.md, "How to add a plan".
+id: mate-q
+verdict: >-
+  Queen vs bare king: box their king in with your queen, then walk
+  your king up to help
+why: >-
+  A queen alone can't mate. Park it a knight's jump from their king
+  and the box only shrinks. Your king then guards the queen for the
+  mate.
+wait_if: >-
+  their king has only one or two squares left: stop squeezing and
+  bring your king, or you may stalemate
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "8/8/4k3/8/8/8/7Q/4K3 w - - 0 1"
+  arrows: [[h2, f4]]
+how:
+  - text: >-
+      Put the queen a knight's jump from their king. Each time it moves,
+      follow it the same way, and the box shrinks.
+    fen: "8/8/4k3/8/8/8/7Q/4K3 w - - 0 1"
+    arrows: [[h2, f4]]
+  - text: >-
+      Their king is stuck on the edge. Leave the queen alone now and walk
+      your king up.
+    fen: "4k3/2Q5/8/8/8/8/8/4K3 w - - 0 1"
+    arrows: [[e1, e6]]
+  - text: >-
+      Your king guards the queen. Queen next to their king: mate.
+    fen: "4k3/2Q5/4K3/8/8/8/8/8 w - - 0 1"
+    arrows: [[c7, e7]]

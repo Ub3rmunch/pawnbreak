@@ -1,0 +1,19 @@
+# Plan "q-half-open". See README.md, "How to add a plan".
+id: q-half-open
+verdict: >-
+  Put a rook on the file that holds only their pawn, and aim at that
+  pawn
+why: >-
+  A half-open file is a ready-made road into their camp. The pawn at
+  its end can't step aside, so it becomes a target.
+wait_if: >-
+  their two heavy pieces already sit on that file: contest it first
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players did this 70% of the time in this case, against 27%
+  elsewhere.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r4rk1/2pqnppp/p1p5/8/3P1B2/2P2PP1/PP3K1P/R2QR3 b - - 0 16"
+  arrows: [[a8, b8]]
+  marks: [[b2, target]]

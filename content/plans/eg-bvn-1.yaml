@@ -1,0 +1,10 @@
+# Plan "eg-bvn-1". See README.md, "How to add a plan".
+id: eg-bvn-1
+verdict: >-
+  Bishop vs knight: open the game and play on both wings at once
+why: >-
+  A bishop crosses the board in one move; a knight needs several, so
+  two far-apart fronts overload it.
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held on two smaller samples, not yet on the main test.

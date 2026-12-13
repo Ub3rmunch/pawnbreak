@@ -1,0 +1,13 @@
+# Plan "down-material". See README.md, "How to add a plan".
+id: down-material
+verdict: >-
+  You have fewer pieces: keep pieces on and trade pawns
+why: >-
+  The fewer pawns are left, the harder it is to win, even with an
+  extra piece. Some endings, like a lone extra bishop or knight, can't
+  win at all.
+wait_if: >-
+  a trade gets rid of their last pawns: then take it
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books.

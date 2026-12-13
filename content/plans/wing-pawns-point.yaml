@@ -1,0 +1,16 @@
+# Plan "wing-pawns-point". See README.md, "How to add a plan".
+id: wing-pawns-point
+verdict: >-
+  Closed centre: attack on the wing your pawns point to
+why: >-
+  With the centre shut, play happens on the wings, and the side that
+  is faster wins.
+wait_if: >-
+  their attack on the other wing is already faster: slow it first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held at first, then faded on a third sample: treat it as a hint.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r1b2rk1/2p2pp1/pp1p2np/3Pp1q1/1PP1P3/P2BR1PP/5QPN/4R1K1 b - - 1 22"
+  arrows: [[g7, g5]]

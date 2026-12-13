@@ -1,0 +1,12 @@
+# Plan "q-open-centre". See README.md, "How to add a plan".
+id: q-open-centre
+verdict: >-
+  Open centre: put your rooks on the open files
+why: >-
+  Open files are the roads into their camp; the side that owns one
+  gets in first.
+wait_if: >-
+  a file is still blocked by your own pawn
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook idea we have not tested yet.

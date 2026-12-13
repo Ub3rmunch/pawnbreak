@@ -1,0 +1,31 @@
+# Plan "eg-nvb-1". See README.md, "How to add a plan".
+id: eg-nvb-1
+verdict: >-
+  Knight against bishop: walk your king to the middle and keep the
+  pawns locked
+why: >-
+  A knight is short-range, so your king does the long trips. Locked
+  pawns cut the bishop's lines.
+wait_if: >-
+  their king gets to your pawns first
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 26 points more often in
+  this shape than in others. Small sample.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "2n3k1/1p3pp1/p3p2p/3p4/3P4/P2BP1P1/1P3PP1/5K2 b - - 1 26"
+  arrows: [[g8, f8], [f8, e7], [e7, d6]]
+how:
+  - text: >-
+      Start walking your king to the middle.
+    fen: "2n2k2/1p3pp1/p3p2p/3p4/3P4/P2BP1P1/1P3PP1/4K3 b - - 3 27"
+    arrows: [[g8, f8]]
+  - text: >-
+      Keep going: one more step toward the middle.
+    fen: "2n5/1p2kpp1/p3p2p/3p4/3P4/PP1BP1P1/5PP1/4K3 b - - 0 28"
+    arrows: [[f8, e7]]
+  - text: >-
+      Your king is in the middle. Now push the pawns on the king's side.
+    fen: "2n5/1p3pp1/p2kp2p/3p4/3P4/PP1BP1P1/3K1PP1/8 b - - 2 29"
+    arrows: [[e7, d6], [f7, f6]]

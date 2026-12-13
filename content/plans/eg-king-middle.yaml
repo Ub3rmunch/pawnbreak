@@ -1,0 +1,15 @@
+# Plan "eg-king-middle". See README.md, "How to add a plan".
+id: eg-king-middle
+verdict: >-
+  Bring your king to the middle
+why: >-
+  In endgames the king is a fighting piece.
+wait_if: >-
+  their rook would get to your pawns
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held on two smaller samples, not yet on the main test.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r2r4/6kp/p1Ppp1p1/1p6/1P6/P4R2/6PP/2R3K1 w - - 0 32"
+  arrows: [[g1, f2]]

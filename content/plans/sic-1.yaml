@@ -1,0 +1,20 @@
+# Plan "sic-1". See README.md, "How to add a plan".
+id: sic-1
+verdict: >-
+  Rooks on the c-file you own, then push your d-pawn to break their
+  c-pawn
+why: >-
+  The half-open c-file is your road; the d-pawn push opens it fully
+  and leaves their c-pawn weak or gone.
+wait_if: >-
+  the d-pawn would just be lost: line up a second piece behind it
+  first
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 23 points more often in
+  this shape than in others.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "2r1r3/pp2qppk/2p3bp/2R5/3Pp3/PQ2P1B1/1P3PPP/2R3K1 w - - 9 24"
+  arrows: [[d4, d5]]
+  marks: [[c6, target]]

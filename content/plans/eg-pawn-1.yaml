@@ -1,0 +1,14 @@
+# Plan "eg-pawn-1". See README.md, "How to add a plan".
+id: eg-pawn-1
+verdict: >-
+  Pawn endgame: every tempo counts. Walk your king forward first, then
+  make a passed pawn far from their king
+why: >-
+  In pawn endings the more active king usually wins; a far passed pawn
+  drags their king away.
+wait_if: >-
+  count the race before you push: who queens first?
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 55 points more often in
+  this shape than in others. Small sample.

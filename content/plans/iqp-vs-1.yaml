@@ -1,0 +1,12 @@
+# Plan "iqp-vs-1". See README.md, "How to add a plan".
+id: iqp-vs-1
+verdict: >-
+  Park a knight right in front of their lone pawn, and trade pieces
+why: >-
+  A blocked lone pawn can't push, and each trade leaves it weaker and
+  your knight stronger.
+wait_if: >-
+  their pieces are already lined up at your king: defend first
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held on two smaller samples, not yet on the main test.

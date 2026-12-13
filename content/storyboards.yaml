@@ -1,0 +1,76 @@
+# The 9 phase 5 storyboards: real positions from Ahmed's games and the path to their plans.
+# Debug mode can open each one; the browser tests walk each one by clicks.
+
+- id: MG1-carlsbad
+  phase: Early middlegame
+  title: a shape you know
+  situation: >-
+    Move 13, Black. Pieces are out, nothing hangs, and you have no idea
+    what to do next.
+  shape_side: carl-min
+
+- id: MG2-iqp
+  phase: Early middlegame
+  title: your lone d-pawn
+  situation: >-
+    Move 13, Black. You have a d-pawn with no pawns beside it and you
+    don't know if that is good or bad.
+  shape_side: iqp-own
+
+- id: MG3-half-open
+  phase: Early middlegame
+  title: no picture fits
+  situation: >-
+    Move 16, Black. Doubled c-pawns, no centre pawns of yours. None of
+    the 6 pictures looks right.
+  answers: {centre: "Half-open", ho: "Yes", passer: "None", space: "Theirs", weak: "No"}
+
+- id: MG4-chain
+  phase: Late middlegame
+  title: locked pawn chain
+  situation: >-
+    Move 22, Black. Pawns are locked in the middle and every move feels
+    like a waiting move.
+  shape_side: kid-base
+
+- id: MG5-c-file
+  phase: Late middlegame
+  title: a plan you have seen before
+  situation: >-
+    Move 24, White. Your rooks sit on the c-file. Now what?
+  shape_side: sic
+  seen_before: sic-1
+
+- id: MG6-passer
+  phase: Late middlegame
+  title: a pawn nobody can stop
+  situation: >-
+    Move 31, Black. Your b-pawn has no pawn in front of it. The centre
+    is locked.
+  answers: {centre: "Locked", ho: "No", passer: "Mine", space: "Theirs", weak: "No"}
+
+- id: EG1-rook
+  phase: Endgame
+  title: rooks and passed pawns
+  situation: >-
+    Move 32, White. Only rooks left. You have a passed c-pawn, they have
+    two in the middle.
+  endgame: rooks
+  passed_pawns: Both
+
+- id: EG2-knight
+  phase: Endgame
+  title: your knight against a bishop
+  situation: >-
+    Move 26, Black. Knight against bishop, pawns on both wings, level.
+  endgame: n-v-b
+  passed_pawns: None
+
+- id: EG3-rook-minor
+  phase: Endgame
+  title: rook and minor piece, level
+  situation: >-
+    Move 28, White. Rook and knight each, a pawn apiece on the
+    queenside. The most common endgame you reach.
+  endgame: rm
+  passed_pawns: None

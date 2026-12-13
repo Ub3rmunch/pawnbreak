@@ -1,0 +1,15 @@
+# Plan "eg-pawns-bishop-colour". See README.md, "How to add a plan".
+id: eg-pawns-bishop-colour
+verdict: >-
+  Put your pawns on the bishop's colour so it hits nothing
+why: >-
+  A bishop only sees one colour.
+wait_if: >-
+  it would leave a pawn loose
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook idea we have not tested yet.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "2n3k1/1p3pp1/p3p2p/3p4/3P4/P2BP1P1/1P3PP1/5K2 b - - 1 26"
+  arrows: []

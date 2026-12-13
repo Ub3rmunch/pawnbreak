@@ -1,0 +1,5 @@
+# Small settings.
+# Shown above endgame plans when pawns are left.
+count_line: "Count the pawns first. Even, or one down? Then it's level: play for a plan."
+# After this many views of the same first plan, its card shrinks to the verdict and a "Why" button.
+shrink_after: 4

@@ -1,0 +1,12 @@
+# Plan "span-1". See README.md, "How to add a plan".
+id: span-1
+verdict: >-
+  With the e-pawns locked, reroute pieces behind your lines, then
+  prepare a d-pawn or f-pawn break
+why: >-
+  The locked e-pawns slow the game; slow manoeuvring and one timed
+  break decide it.
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 19 points more often in
+  this shape than in others.

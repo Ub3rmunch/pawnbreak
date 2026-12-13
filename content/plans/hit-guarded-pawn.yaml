@@ -1,0 +1,16 @@
+# Plan "hit-guarded-pawn". See README.md, "How to add a plan".
+id: hit-guarded-pawn
+verdict: >-
+  Hit the pawn their pieces have to guard
+why: >-
+  A pawn that needs a piece to guard it ties that piece down.
+wait_if: >-
+  they can guard it with a pawn
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held on two smaller samples, not yet on the main test.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "2r1r3/pp2qppk/2p3bp/2R5/3Pp3/PQ2P1B1/1P3PPP/2R3K1 w - - 9 24"
+  arrows: [[b3, b7]]
+  marks: [[b7, target]]

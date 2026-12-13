@@ -1,0 +1,17 @@
+# Plan "eg-rook-7th". See README.md, "How to add a plan".
+id: eg-rook-7th
+verdict: >-
+  Rook to the 7th rank, king toward the middle
+why: >-
+  Active pieces win pawns in endgames. A rook on the 7th hits pawns
+  from the side, where they can't guard each other.
+wait_if: >-
+  their rook is about to take your loose pawns: guard them first
+evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held on two smaller samples, not yet on the main test.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "6k1/p4p1p/5np1/2p5/8/4N2P/P1Pr1PP1/5RK1 w - - 2 28"
+  arrows: [[f1, b1], [b1, b7]]
+  marks: [[a7, target]]

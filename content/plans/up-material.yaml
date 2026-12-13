@@ -1,0 +1,13 @@
+# Plan "up-material". See README.md, "How to add a plan".
+id: up-material
+verdict: >-
+  You have more pieces: trade pieces, not pawns
+why: >-
+  Every trade makes your extra piece count for more. With fewer pieces
+  left, they can't defend everything at once.
+wait_if: >-
+  a trade would leave you with only a bishop of the wrong colour, or
+  no pawns
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books.

@@ -1,0 +1,12 @@
+# Plan "q-their-passer". See README.md, "How to add a plan".
+id: q-their-passer
+verdict: >-
+  Their passed pawn: park a piece right in front of it
+why: >-
+  A blocked passed pawn can't run, and the piece in front is safe from
+  pawn attacks.
+wait_if: >-
+  you can just win the pawn: take it
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook idea we have not tested yet.

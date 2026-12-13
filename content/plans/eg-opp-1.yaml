@@ -1,0 +1,13 @@
+# Plan "eg-opp-1". See README.md, "How to add a plan".
+id: eg-opp-1
+verdict: >-
+  Opposite bishops: if you're defending, block their passed pawn on
+  your bishop's colour. If attacking, make a second passed pawn far
+  from the first
+why: >-
+  Opposite bishops can't fight each other, so one blocking square
+  often holds the draw. The attacker needs two passed pawns far apart
+  to break it.
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Held at first, then faded on a third sample: treat it as a hint.

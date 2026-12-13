@@ -1,0 +1,11 @@
+# Plan "gap-sic-w". See README.md, "How to add a plan".
+id: gap-sic-w
+verdict: >-
+  No tested plan for the c+e side yet
+why: >-
+  The plan we tried here did not hold up in strong players' games.
+  Describe the pawns instead: that finds plans from the pawns, not the
+  shape.
+evidence: gap   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  No tested plan for this case yet.

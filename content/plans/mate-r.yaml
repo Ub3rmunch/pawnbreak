@@ -1,0 +1,33 @@
+# Plan "mate-r". See README.md, "How to add a plan".
+id: mate-r
+verdict: >-
+  Rook vs bare king: cut their king off with the rook, then push it
+  back one row at a time
+why: >-
+  The rook walls off a row. Each time the kings stand face to face, a
+  rook check pushes their king back a row, until it hits the edge.
+wait_if: >-
+  their king attacks your rook: slide the rook far away along the same
+  row
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "8/8/4k3/8/8/8/4K3/R7 w - - 0 1"
+  arrows: [[a1, a5]]
+how:
+  - text: >-
+      Wall their king off with your rook. Then walk your king up.
+    fen: "8/8/4k3/8/8/8/4K3/R7 w - - 0 1"
+    arrows: [[a1, a5]]
+  - text: >-
+      The kings face each other: check with the rook. Their king must step
+      back a row.
+    fen: "8/4k3/R7/4K3/8/8/8/8 w - - 0 1"
+    arrows: [[a6, a7]]
+  - text: >-
+      Their king is on the edge, face to face with yours. Check along the
+      edge: mate.
+    fen: "4k3/R7/4K3/8/8/8/8/8 w - - 0 1"
+    arrows: [[a7, a8]]

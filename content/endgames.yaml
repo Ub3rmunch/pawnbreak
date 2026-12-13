@@ -1,0 +1,103 @@
+# Endgame types. The app picks one from the pawns and the piece counts (src/logic/endgame.ts).
+# plans: best first, 1 to 3.
+types:
+  - id: rooks
+    label: Rooks
+    plans: [eg-rook-1, eg-their-passers, eg-king-middle]
+  - id: rm
+    label: Rook + minor
+    plans: [eg-rook-7th, gap-rm]
+  - id: n-v-b
+    label: My knight vs bishop
+    plans: [eg-nvb-1, eg-pawns-bishop-colour]
+  - id: b-v-n
+    label: My bishop vs knight
+    plans: [eg-bvn-1, eg-king-middle]
+  - id: bb-same
+    label: Bishops, same colour
+    plans: [eg-bish-1, eg-king-middle]
+  - id: bb-opp
+    label: Bishops, opposite
+    plans: [eg-opp-1, eg-king-middle]
+  - id: pawns
+    label: Pawns only
+    plans: [eg-pawn-1]
+  - id: queens
+    label: Queens
+    plans: [eg-king-middle, gap-queens]
+  - id: mate-q
+    label: Queen vs bare king
+    plans: [mate-q]
+  - id: mate-r
+    label: Rook vs bare king
+    plans: [mate-r]
+  - id: minors
+    label: Minor pieces
+    plans: [eg-king-middle, gap-minors]
+  - id: np-other
+    label: No pawns, other pieces
+    plans: [gap-nopawns]
+
+# Shown first when one side has 3 or more points more in pieces (knight or bishop 3, rook 5, queen 9).
+material:
+  points: 3
+  up_plan: up-material
+  down_plan: down-material
+
+# Endgame tiles on the Learn page. A group with a question opens a follow-up sheet.
+groups:
+  - id: pawns
+    label: None
+    icons: [K, P]
+    type: pawns
+  - id: knight-bishop
+    label: Knight vs bishop
+    icons: [N, B]
+    ask: Which one is yours?
+    options:
+      - type: n-v-b
+        label: The knight
+        icons: [N]
+      - type: b-v-n
+        label: The bishop
+        icons: [B]
+  - id: bishops
+    label: Bishops
+    icons: [B, B]
+    ask: Are the bishops on the same colour squares?
+    options:
+      - type: bb-same
+        label: Same colour
+        icons: [B, B]
+        square_colours: [light, light]
+      - type: bb-opp
+        label: Opposite colours
+        icons: [B, B]
+        square_colours: [light, dark]
+  - id: rooks
+    label: Rooks
+    icons: [R]
+    type: rooks
+  - id: rook-minor
+    label: Rook + minor
+    icons: [R, N]
+    type: rm
+  - id: queens
+    label: Queens
+    icons: [Q]
+    type: queens
+
+# The same, when no pawns are left.
+no_pawn_groups:
+  - id: queen-mate
+    label: Queen vs bare king
+    icons: [Q]
+    type: mate-q
+  - id: rook-mate
+    label: Rook vs bare king
+    icons: [R]
+    type: mate-r
+  - id: no-pawns-other
+    label: Something else
+    icons: [N, B]
+    type: np-other

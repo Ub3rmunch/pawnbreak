@@ -1,0 +1,17 @@
+# Plan "eg-rook-1". See README.md, "How to add a plan".
+id: eg-rook-1
+verdict: >-
+  Put your rook behind the passed pawn and keep it active
+why: >-
+  A rook behind a passed pawn gains room as the pawn runs; a rook in
+  front of it, or guarding pawns, does nothing.
+wait_if: >-
+  your king is cut off far away: bring it over first
+evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Strong players (1,800 to 2,200) chose this 19 points more often in
+  this shape than in others.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r2r4/6kp/p1Ppp1p1/1p6/1P6/P4R2/6PP/2R3K1 w - - 0 32"
+  arrows: [[c6, c7], [f3, c3]]
