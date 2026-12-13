@@ -10,3 +10,7 @@ wait_if: >-
 evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   A textbook idea we have not tested yet.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r4rk1/pp3ppp/2n2n2/8/8/2N2N2/PP3PPP/R4RK1 w - - 0 14"
+  arrows: [[a1, d1], [f1, e1]]

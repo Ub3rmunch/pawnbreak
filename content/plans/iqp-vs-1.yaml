@@ -10,3 +10,8 @@ wait_if: >-
 evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   Held on two smaller samples, not yet on the main test.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 0 10"
+  arrows: [[f6, d5], [c6, b4]]
+  marks: [[d4, target]]

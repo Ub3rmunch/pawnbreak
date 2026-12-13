@@ -1,0 +1,19 @@
+# Plan "eg-rm-1". See README.md, "How to add a plan".
+id: eg-rm-1
+verdict: >-
+  Bring your king to the middle and put your knight or bishop on a
+  safe central square
+why: >-
+  With rooks still on, the side whose pieces all work wins the slow
+  fight. A piece that pawns can't chase away is worth more than a
+  pawn.
+wait_if: >-
+  their rook has reached your second row: drive it out first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books. Not yet tested on strong
+  players' games.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "2r3k1/pp2bpp1/4p2p/8/8/1P2P2P/P2N1PP1/2R3K1 w - - 0 25"
+  arrows: [[g1, f1], [f1, e2], [d2, c4]]

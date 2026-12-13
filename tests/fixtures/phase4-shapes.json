@@ -110,7 +110,7 @@
    "structure": "french",
    "role": "space",
    "side": "fr-space",
-   "first_plan": "gap-fr-space",
+   "first_plan": "fr-space-1",
    "phase4b_result": "S-FR-space failed (-7): no plan",
    "examples": [
     {
@@ -152,7 +152,7 @@
    "structure": "kid",
    "role": "space",
    "side": "kid-space",
-   "first_plan": "gap-kid-space",
+   "first_plan": "kid-space-1",
    "phase4b_result": "S-KID-space failed (-2): no plan",
    "examples": [
     {
@@ -194,7 +194,7 @@
    "structure": "sicilian",
    "role": "white-type",
    "side": "sic-w",
-   "first_plan": "gap-sic-w",
+   "first_plan": "sic-w-1",
    "phase4b_result": "S-SIC-w dropped on dev (+1): no plan",
    "examples": [
     {

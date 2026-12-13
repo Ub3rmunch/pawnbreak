@@ -5,9 +5,15 @@ import { esc } from '../html.ts';
 import { findSide } from '../logic/rank.ts';
 import { app, type View } from '../state.ts';
 import type { Evidence, Plan } from '../types.ts';
+import { richText, type TextContext } from '../text/rich.ts';
 import { sidePawns } from './middlegame.ts';
 
 type PlansView = Extract<View, { name: 'plans' }>;
+
+/** Text about the plan's own board (or no board: you play White). */
+const planContext = (p: Plan): TextContext => ({ fen: p.board?.fen, youAreBlack: !!p.board?.flip });
+const stepContext = (step: { fen: string }, p: Plan): TextContext => ({ fen: step.fen, youAreBlack: !!p.board?.flip });
+const rich = (text: string, p: Plan) => richText(text, planContext(p));
 
 const EVIDENCE_LABEL: Record<Evidence, [string, string]> = {
   tested: ['Tested', '#7fd36b'], thin: ['Thin evidence', '#e9c53b'], untested: ['Untested', '#c9c3b4'], gap: ['No plan yet', '#ff8c84'],
@@ -17,8 +23,8 @@ function boardPane(v: PlansView, p: Plan): string {
   if (v.showHow && p.how) {
     const step = p.how[v.step];
     const steps = p.how.map((h, i) =>
-      `<button class="step ${i === v.step ? 'on' : ''}" data-a="step" data-i="${i}">${drawBoard(h, h.text)}<span><b>${i + 1}.</b> ${esc(h.text)}</span></button>`).join('');
-    return `<div class="frame">${drawBoard(step, step.text)}</div><p class="cap"><b>Step ${v.step + 1} of ${p.how.length}.</b> ${esc(step.text)}</p>
+      `<button class="step ${i === v.step ? 'on' : ''}" data-a="step" data-i="${i}">${drawBoard(h, h.text)}<span><b>${i + 1}.</b> ${richText(h.text, stepContext(h, p))}</span></button>`).join('');
+    return `<div class="frame">${drawBoard(step, step.text)}</div><p class="cap"><b>Step ${v.step + 1} of ${p.how.length}.</b> ${richText(step.text, stepContext(step, p))}</p>
     <div class="steps">${steps}</div>`;
   }
   if (p.board) return `<div class="frame">${drawBoard(p.board, p.verdict)}</div>`;
@@ -34,7 +40,7 @@ function boardPane(v: PlansView, p: Plan): string {
 
 function planCard(v: PlansView, id: string, i: number): string {
   const p = content.plans[id];
-  const header = `<div class="hd"><span class="n">${i + 1}</span><span class="v">${esc(p.verdict)}</span></div>`;
+  const header = `<div class="hd"><span class="n">${i + 1}</span><span class="v">${rich(p.verdict, p)}</span></div>`;
   if (i !== v.index) return `<button class="idea" data-a="pick" data-i="${i}">${header}</button>`;
 
   const seen = v.seenBefore[id] || 0;
@@ -47,12 +53,14 @@ function planCard(v: PlansView, id: string, i: number): string {
   if (shrunk) {
     body += `<p class="seen">You've seen this ${seen} times.</p><div class="acts"><button class="ghost" data-a="why">Why, and when to wait</button></div>`;
   } else {
-    body += `<p class="why"><b>Why it works:</b> ${esc(p.why)}</p>`;
-    if (p.waitIf) body += `<p class="wait"><b>Wait if</b> ${esc(p.waitIf)}.</p>`;
+    body += `<p class="why"><b>Why it works:</b> ${rich(p.why, p)}</p>`;
+    if (p.waitIf) body += `<p class="wait"><b>Wait if</b> ${rich(p.waitIf, p)}.</p>`;
   }
   const buttons: string[] = [];
   if (p.how) buttons.push(`<button class="ghost" data-a="how">${v.showHow ? 'Back to the idea' : 'Show me how'} <kbd>H</kbd></button>`);
   if (p.evidence === 'gap' && v.source.kind === 'shape') buttons.push(`<button class="go" style="margin:0" data-a="describe">Describe the pawns instead</button>`);
+  // The Opening's last idea says "the opening is over": offer the next phase.
+  if (v.source.kind === 'opening' && i === v.ids.length - 1) buttons.push(`<button class="go" style="margin:0" data-a="middlegame">Go to Middlegame <kbd>M</kbd></button>`);
   if (buttons.length) body += `<div class="acts">${buttons.join('')}</div>`;
   return `<div class="idea on">${body}</div>`;
 }
@@ -60,7 +68,7 @@ function planCard(v: PlansView, id: string, i: number): string {
 export function plansScreen(v: PlansView): string {
   const p = content.plans[v.ids[v.index]];
   const countLine = v.source.kind === 'endgame' && v.source.passer !== 'NoPawns' ? `<div class="count">${esc(content.settings.countLine)}</div>` : '';
-  const keys = v.ids.length > 1 ? '<p class="keys"><kbd>←</kbd> <kbd>→</kbd> switch plans</p>' : '';
+  const keys = v.ids.length > 1 ? `<p class="keys"><kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>${v.ids.length}</kbd> switch plans</p>` : '';
   const timing = app.debug && v.secs != null ? `<p class="dbg">Found in ${v.secs} s</p>` : '';
   return `<div class="plans"><section class="blist" aria-label="Plans">${countLine}${v.ids.map((id, i) => planCard(v, id, i)).join('')}
   ${keys}${timing}</section>

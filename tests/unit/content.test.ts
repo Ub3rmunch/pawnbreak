@@ -40,7 +40,24 @@ describe('content check', () => {
   });
 
   it('rejects a plan nothing leads to', () => {
-    expect(errorsAfter((r) => { r.plans['orphan.yaml'] = { id: 'orphan', verdict: 'A plan', why: 'Because', evidence: 'gap' }; })).toMatch(/orphan.*no shape, endgame type or question leads/);
+    expect(errorsAfter((r) => { r.plans['orphan.yaml'] = { id: 'orphan', verdict: 'A plan', why: 'Because', evidence: 'gap' }; })).toMatch(/orphan.*nothing leads to this plan/);
+  });
+
+  it('rejects a plan with no board: no dead ends', () => {
+    expect(errorsAfter((r) => { delete r.plans['span-1.yaml'].board; delete r.plans['span-1.yaml'].how; })).toMatch(/span-1.*needs a board/);
+  });
+
+  it('rejects a gap plan: no dead ends', () => {
+    expect(errorsAfter((r) => { r.plans['span-1.yaml'].evidence = 'gap'; })).toMatch(/span-1.*marked gap/);
+  });
+
+  it('rejects answers that bring up no plan of their own', () => {
+    expect(errorsAfter((r) => { r.questions.plans = r.questions.plans.filter((p: { plan: string }) => p.plan !== 'q-half-centre'); }))
+      .toMatch(/no plan for the answers .*"centre":"Half-open"/);
+  });
+
+  it('rejects notation in the checklist', () => {
+    expect(errorsAfter((r) => { r.checklist.steps[0].yes = 'Play Nf3'; })).toMatch(/checklist.yaml steps\[0\].yes: has chess notation/);
   });
 
   it('rejects more than 3 plans for a side', () => {

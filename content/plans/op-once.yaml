@@ -1,0 +1,20 @@
+# Plan "op-once": opening idea 4. See README.md, "How to add a plan".
+id: op-once
+verdict: >-
+  Move each piece once, and keep your queen at home for now
+why: >-
+  Each extra move with one piece leaves another one asleep. An early
+  queen gets chased, and every chase brings out one of their pieces for
+  free. Here their queen came out early: your knight comes out and hits
+  it at once.
+wait_if: >-
+  the second move wins something or stops a real threat
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Opening principle found in every beginner book (Seirawan, Winning
+  Chess Strategies). Not tested on our game samples.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3"
+  arrows: [[b1, c3]]
+  marks: [[d5, target]]

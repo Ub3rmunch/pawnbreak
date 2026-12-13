@@ -11,3 +11,8 @@ why: >-
 evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   Held at first, then faded on a third sample: treat it as a hint.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "6k1/5ppp/3b4/8/3p4/8/5PPP/3B2K1 w - - 0 40"
+  arrows: [[d1, e2], [e2, d3]]
+  marks: [[d4, target]]

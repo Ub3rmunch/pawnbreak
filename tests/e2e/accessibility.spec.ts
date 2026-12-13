@@ -18,7 +18,14 @@ test('questions', async ({ page }) => { await tile(page, 'Middlegame').click(); 
 test('endgame', async ({ page }) => { await tile(page, 'Endgame').click(); await tile(page, 'I have one').click(); await noViolations(page); });
 test('plans', async ({ page }) => { await openStoryboard(page, 'Early middlegame: a shape you know'); await noViolations(page); });
 test('plans with steps', async ({ page }) => { await openStoryboard(page, 'Early middlegame: a shape you know'); await page.keyboard.press('h'); await noViolations(page); });
-test('learn', async ({ page }) => { await page.locator('header').getByRole('button', { name: 'Learn' }).click(); await noViolations(page); });
+test('opening', async ({ page }) => { await tile(page, 'Opening').click(); await noViolations(page); });
+test('before you move', async ({ page }) => {
+  await tile(page, 'Before you move').click();
+  await page.keyboard.press('y');
+  await noViolations(page);
+  for (const k of ['Enter', 'n', 'n', 'n']) await page.keyboard.press(k);
+  await noViolations(page);
+});
 test('history', async ({ page }) => {
   await openStoryboard(page, 'Early middlegame: a shape you know');
   await page.locator('header').getByRole('button', { name: 'History' }).click();

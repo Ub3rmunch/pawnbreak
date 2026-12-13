@@ -92,3 +92,32 @@ test('Tab stays inside an open sheet', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+
+test('opening: O opens the ideas, number keys pick one, M on the last goes to Middlegame', async ({ page }) => {
+  await page.keyboard.press('o');
+  await expect(verdict(page)).toContainText('centre');
+  await page.keyboard.press('6');
+  await expect(verdict(page)).toContainText('opening is over');
+  await page.keyboard.press('m');
+  await expect(page.getByRole('heading', { name: 'Which shape are your pawns in?' })).toBeVisible();
+});
+
+test('before you move: C, N skips on, Y shows what to do, Enter goes on, the end says you need a plan', async ({ page }) => {
+  await page.keyboard.press('c');
+  await expect(page.locator('.ck h2')).toContainText('last move');
+  await page.keyboard.press('n');
+  await expect(page.locator('.ck .ckn')).toHaveText('Question 2 of 4');
+  await page.keyboard.press('y');
+  await expect(page.locator('.todo')).toContainText('Move it, guard it');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.ck .ckn')).toHaveText('Question 3 of 4');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('.ck .ckn')).toHaveText('Question 2 of 4');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('n');
+  await page.keyboard.press('n');
+  await expect(page.locator('.ck.end')).toContainText('Deal with what you found first');
+  await page.keyboard.press('r');
+  for (const k of ['n', 'n', 'n', 'n']) await page.keyboard.press(k);
+  await expect(page.locator('.ck.end')).toContainText('You need a plan');
+});

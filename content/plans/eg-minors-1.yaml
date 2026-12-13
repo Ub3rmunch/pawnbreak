@@ -1,0 +1,18 @@
+# Plan "eg-minors-1". See README.md, "How to add a plan".
+id: eg-minors-1
+verdict: >-
+  Make a passed pawn on the side where you have more pawns, with your
+  king in the middle
+why: >-
+  Knights and bishops are slow at stopping passed pawns. Where you
+  have more pawns than they do, you can make a passed pawn.
+wait_if: >-
+  your king is far from the action: bring it in first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books. Not yet tested on strong
+  players' games.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "6k1/pp3ppp/5n2/8/8/2P1N3/PP4PP/6K1 w - - 0 30"
+  arrows: [[g1, f2], [f2, e2], [b2, b4]]

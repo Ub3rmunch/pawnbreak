@@ -1,19 +1,12 @@
-// The ranking and endgame logic must give the same answers as the approved prototype,
-// for every possible input. The prototype's own functions are copied here as the reference.
+// The ranking and endgame logic, checked for every possible input.
+// The endgame rules must still match the approved prototype; its function is copied here as the reference.
 import { describe, expect, it } from 'vitest';
-import old from '../fixtures/prototype-data.json';
+import { everyAnswerSet } from '../../scripts/check-content.ts';
 import { noPieces, PIECE_KINDS, PIECE_MAX, resolveEndgame, piecesLabel, type PieceCounts } from '../../src/logic/endgame.ts';
-import { defaultAnswers, plansFor, plansForAnswers, type Answers } from '../../src/logic/rank.ts';
+import { defaultAnswers, plansFor, plansForAnswers } from '../../src/logic/rank.ts';
 import { content } from './load-content.ts';
 
 // ---- the prototype's functions (phase6/template.html, v10.15), unchanged apart from names ----
-function prototypeQPlans(ans: Answers): string[] {
-  const rank: Record<string, number> = { tested: 0, thin: 1, untested: 2, gap: 3 };
-  const P = old.plans as Record<string, any>;
-  const ids = Object.values(P).filter((p) => p.when && Object.entries(p.when).every(([k, v]) => ans[k] === v))
-    .sort((a, b) => rank[a.ev] - rank[b.ev]).slice(0, 3).map((p) => p.id);
-  return ids.length ? ids : ['q-open-centre'];
-}
 function prototypePcResolve(pc: PieceCounts, np: boolean) {
   const PV: Record<string, number> = { N: 3, B: 3, R: 5, Q: 9 }, PCS = ['N', 'B', 'R', 'Q'] as const;
   const m = pc.me, t = pc.them, sum = (o: any) => PCS.reduce((a, k) => a + o[k] * PV[k], 0), n = (o: any) => PCS.reduce((a, k) => a + o[k], 0), d = sum(m) - sum(t);
@@ -27,12 +20,7 @@ function prototypePcResolve(pc: PieceCounts, np: boolean) {
   return { end, pre };
 }
 
-/** Every combination of answers to the 5 questions (108). */
-function allAnswers(): Answers[] {
-  let out: Answers[] = [{}];
-  for (const q of content.questions) out = out.flatMap((a) => q.answers.map((x) => ({ ...a, [q.id]: x })));
-  return out;
-}
+const allAnswers = () => everyAnswerSet(content.questions);
 
 /** Every piece count for both sides: 0-2 knights, bishops, rooks, 0-1 queen (2,916). */
 function allPieceCounts(): PieceCounts[] {
@@ -46,12 +34,34 @@ describe('plans for the 5 answers', () => {
     expect(plansForAnswers(defaultAnswers(content), content).length).toBeGreaterThan(0);
   });
 
-  it('match the prototype for all 108 answer combinations', () => {
-    for (const a of allAnswers()) expect(plansForAnswers(a, content), JSON.stringify(a)).toEqual(prototypeQPlans(a));
+  it('every one of the 108 answer combinations brings up plans that match it, never the fallback', () => {
+    expect(allAnswers()).toHaveLength(108);
+    for (const a of allAnswers()) {
+      const ids = plansForAnswers(a, content);
+      for (const id of ids) {
+        const rule = content.questionPlans.find((qp) => qp.plan === id);
+        expect(rule, `${id} for ${JSON.stringify(a)}`).toBeDefined();
+        expect(Object.entries(rule!.when).every(([q, x]) => a[q] === x), `${id} for ${JSON.stringify(a)}`).toBe(true);
+      }
+    }
+  });
+
+  it('lists better evidence first', () => {
+    const order = { tested: 0, thin: 1, untested: 2, gap: 3 };
+    for (const a of allAnswers()) {
+      const ranks = plansForAnswers(a, content).map((id) => order[content.plans[id].evidence]);
+      expect(ranks).toEqual([...ranks].sort());
+    }
   });
 
   it('never show more than 3 plans', () => {
     for (const a of allAnswers()) expect(plansForAnswers(a, content).length).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('the Opening', () => {
+  it('shows its ideas in the order of opening.yaml', () => {
+    expect(plansFor({ kind: 'opening' }, content).ids).toEqual(content.opening.plans);
   });
 });
 

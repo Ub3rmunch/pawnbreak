@@ -1,0 +1,17 @@
+# Plan "op-rooks": opening idea 5. See README.md, "How to add a plan".
+id: op-rooks
+verdict: >-
+  Connect your rooks: step the queen off the back row, then bring the
+  rooks to the centre files
+why: >-
+  Rooks do nothing while pieces stand between them. Once they see each
+  other they guard each other, and they are ready for the files that
+  open later.
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Opening principle found in every beginner book (Seirawan, Winning
+  Chess Strategies). Not tested on our game samples.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NPBN2/PPP2PPP/R2Q1RK1 w - - 0 8"
+  arrows: [[d1, e2], [a1, d1], [f1, e1]]

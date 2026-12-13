@@ -1,0 +1,20 @@
+# Plan "kid-space-1". See README.md, "How to add a plan".
+id: kid-space-1
+verdict: >-
+  Attack on the queenside: push your c-pawn to break at the base of
+  their chain
+why: >-
+  Your chain points at the queenside, so that is where you have room.
+  Opening the c-file gives your rooks a way in.
+wait_if: >-
+  their kingside pawn storm is already close to your king: defend
+  first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook plan from structure books (Flores Rios, Chess
+  Structures). Not yet tested on strong players' games.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2N5/PP2BPPP/R1BQNRK1 w - - 0 10"
+  arrows: [[e1, d3], [c4, c5]]
+  marks: [[d6, target]]

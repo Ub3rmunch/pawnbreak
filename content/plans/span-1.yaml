@@ -10,3 +10,7 @@ evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   Strong players (1,800 to 2,200) chose this 19 points more often in
   this shape than in others.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BPP1N2/PP3PPP/RNBQR1K1 w - - 0 9"
+  arrows: [[b1, d2], [d2, f1], [f1, g3], [d3, d4]]

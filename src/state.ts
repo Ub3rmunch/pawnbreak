@@ -1,4 +1,4 @@
-// What the app is showing right now, and the Back history.
+// What the app is showing right now, and how Back works.
 // Screens read `app.view`; actions change it with go() and then the app re-renders.
 import type { Passer } from './types.ts';
 import type { Answers } from './logic/rank.ts';
@@ -7,6 +7,7 @@ import { load } from './store.ts';
 
 /** How the user reached the plans screen. Stored in History, so it can be reopened. */
 export type PlanSource =
+  | { kind: 'opening' }
   | { kind: 'shape'; side: string }
   | { kind: 'questions'; answers: Answers }
   | { kind: 'endgame'; end: string; passer: Passer; pieces?: PieceCounts | null; first?: string[]; label?: string | null };
@@ -29,8 +30,9 @@ export type View =
       secs: number | null;            // seconds from picking the phase to here (debug)
     }
   | { name: 'history' }
-  | { name: 'learn' }
-  | { name: 'learn-shape'; index: number };
+  // "Before you move": `step` is the open question (steps.length = the last screen);
+  // `answers` holds yes (true) / no (false) per question. Moving between questions adds no history entry.
+  | { name: 'checklist'; step: number; answers: (boolean | null)[] };
 
 /** A side sheet on top of the screen: pick your side of a shape, or answer an endgame group's question. */
 export type Sheet =
@@ -39,31 +41,49 @@ export type Sheet =
 
 export const app: {
   view: View;
-  back: View[];
   sheet: Sheet | null;
   debug: boolean;
 } = {
   view: { name: 'home' },
-  back: [],
   sheet: null,
   debug: load('debug'),
 };
 
+// Screens live in the browser's own history, so its Back and Forward buttons work.
+// Each entry stores its screen; changes made on a screen (answers, picked plan) are saved
+// into its entry before leaving. Switching plans or steps on a screen adds no entry.
+interface Entry { view: View; depth: number }
+let depth = 0;
+
 /** Show a new screen; Back returns to the current one. */
-export function go(view: View, remember = true): void {
-  if (remember) app.back.push(structuredClone(app.view));
+export function go(view: View): void {
+  history.replaceState({ view: app.view, depth } satisfies Entry, '');
+  depth++;
   app.view = view;
   app.sheet = null;
+  history.pushState({ view, depth } satisfies Entry, '', '#' + view.name);
   window.scrollTo(0, 0);
 }
 
-/** Close the sheet if one is open, else return to the previous screen. Returns false if there was nowhere to go. */
+/** Back: close the sheet if one is open, else go to the previous screen (never off the site). */
 export function goBack(): boolean {
   if (app.sheet) { app.sheet = null; return true; }
-  const previous = app.back.pop();
-  if (!previous) return false;
-  app.view = previous;
-  return true;
+  if (depth > 0) history.back(); // the popstate listener re-renders
+  return false;
+}
+
+/** Called once at start: restores the screen after a reload, and follows the browser's Back/Forward. */
+export function startHistory(render: () => void): void {
+  const saved = history.state as Entry | null;
+  if (saved?.view) { app.view = saved.view; depth = saved.depth; }
+  else history.replaceState({ view: app.view, depth } satisfies Entry, '', '#' + app.view.name);
+  window.addEventListener('popstate', (e) => {
+    const entry = e.state as Entry | null;
+    app.view = entry?.view ?? { name: 'home' };
+    depth = entry?.depth ?? 0;
+    app.sheet = null;
+    render();
+  });
 }
 
 // The debug timer: seconds from picking the phase to seeing plans.

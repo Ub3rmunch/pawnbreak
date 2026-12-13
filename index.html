@@ -14,21 +14,20 @@
 </head>
 <body>
 <header>
-  <button class="brand" id="brand" aria-label="Pawnbreak, home"><svg viewBox="0 0 45 45" aria-hidden="true"><rect width="45" height="45" fill="#1d2216"/><g fill="#eeeed2"><path d="M9 40H36V35.5H9Z"/><path d="M13 35.5L17 23H28L32 35.5Z"/></g><path d="M22.5 5L30.5 13L22.5 21L14.5 13Z" fill="#ff9f1a"/></svg><span class="word">Pawnbreak</span></button>
+  <button class="brand" id="brand" aria-label="Pawnbreak, home"><svg viewBox="0 0 45 45" aria-hidden="true"><rect width="45" height="45" fill="#1d2216"/><g fill="#eeeed2"><path d="M9 40H36V35.5H9Z"/><path d="M12 35.5L16 23H29L33 35.5Z"/></g><path d="M22.5 3.5L31 12L22.5 20.5L14 12Z" fill="#ff9f1a"/></svg><span class="word">Pawnbreak</span></button>
   <nav class="trail" id="trail" aria-label="Where you are"></nav>
   <span class="timer" id="timer" hidden title="Seconds since you picked the phase"></span>
-  <div class="navr"><button id="nLearn">Learn</button><button id="nRecent">History</button></div>
+  <div class="navr">
+    <button id="nRecent">History</button>
+    <span id="dbgBox" class="dbgbox" style="display:none">
+      <label for="story" class="sr">Open a storyboard position</label>
+      <select id="story"><option value="">Storyboard…</option></select>
+      <button id="reset">Clear history</button>
+    </span>
+    <button id="dbgT" class="dbgt" aria-pressed="false" title="Debug mode: evidence, timer, storyboards">Debug</button>
+  </div>
 </header>
 <main id="main"><h1>Stuck? Pick the phase.</h1></main>
-<footer>
-  <span>Pieces: the Pawnbreak set.</span>
-  <button id="dbgT" aria-pressed="false">Debug mode: off</button>
-  <span id="dbgBox" style="display:none">
-    <label for="story" class="sr">Open a storyboard position</label>
-    <select id="story"><option value="">Open a storyboard position…</option></select>
-    <button id="reset">Clear history</button>
-  </span>
-</footer>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

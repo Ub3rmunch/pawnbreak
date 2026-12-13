@@ -1,6 +1,5 @@
-// Looks: each screen must match its approved picture. The pictures were first captured from
-// the approved prototype v10.15 (PROTOTYPE=1 npm run e2e:update -- looks), so the port had to match it.
-// After a deliberate design change, update them: npm run e2e:update (see README).
+// Looks: each screen must match its approved picture, so a change nobody meant shows up.
+// After a deliberate design change, update them: scripts/docker-e2e.sh looks --update-snapshots (see README).
 import { test, expect, type Page } from '@playwright/test';
 import { openApp, openStoryboard, tile, pieceTile } from './helpers.ts';
 
@@ -75,15 +74,37 @@ test('second plan picked', async ({ page }) => {
   await shot(page, 'second-plan');
 });
 
-test('learn', async ({ page }) => {
-  await page.locator('header').getByRole('button', { name: 'Learn' }).click();
-  await shot(page, 'learn');
+test('opening', async ({ page }) => {
+  await tile(page, 'Opening').click();
+  await page.mouse.move(0, 0); // the click leaves the mouse over plan text, which would light up squares
+  await shot(page, 'opening');
 });
 
-test('learn one shape', async ({ page }) => {
-  await page.locator('header').getByRole('button', { name: 'Learn' }).click();
-  await tile(page, 'Lone d-pawn').click();
-  await shot(page, 'learn-shape');
+test('opening, last idea', async ({ page }) => {
+  await tile(page, 'Opening').click();
+  await page.keyboard.press('6');
+  await page.mouse.move(0, 0);
+  await shot(page, 'opening-last');
+});
+
+test('before you move: a yes', async ({ page }) => {
+  await tile(page, 'Before you move').click();
+  await page.keyboard.press('n');
+  await page.keyboard.press('y');
+  await shot(page, 'checklist-yes');
+});
+
+test('before you move: the end', async ({ page }) => {
+  await tile(page, 'Before you move').click();
+  for (const k of ['n', 'n', 'n', 'n']) await page.keyboard.press(k);
+  await shot(page, 'checklist-end');
+});
+
+test('hovering a board word lights its squares', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'phones have no hover');
+  await openStoryboard(page, STORYBOARDS[0]);
+  await page.locator('.idea.on .term').first().hover();
+  await shot(page, 'hover-term');
 });
 
 test('empty history', async ({ page }) => {

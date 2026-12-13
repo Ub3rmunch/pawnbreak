@@ -13,7 +13,10 @@ test('no sideways scroll on any screen', async ({ page }) => {
   await tile(page, 'None of these').click(); await noSidewaysScroll(page);
   await page.locator('#brand').click();
   await tile(page, 'Endgame').click(); await noSidewaysScroll(page);
-  await page.locator('header').getByRole('button', { name: 'Learn' }).click(); await noSidewaysScroll(page);
+  await page.locator('#brand').click();
+  await tile(page, 'Opening').click(); await noSidewaysScroll(page);
+  await page.locator('#brand').click();
+  await tile(page, 'Before you move').click(); await page.keyboard.press('y'); await noSidewaysScroll(page);
   for (const name of ['Early middlegame: a shape you know', 'Endgame: rooks and passed pawns']) {
     await openStoryboard(page, name); await noSidewaysScroll(page);
     await page.keyboard.press('h'); await noSidewaysScroll(page);

@@ -6,7 +6,7 @@ types:
     plans: [eg-rook-1, eg-their-passers, eg-king-middle]
   - id: rm
     label: Rook + minor
-    plans: [eg-rook-7th, gap-rm]
+    plans: [eg-rook-7th, eg-rm-1]
   - id: n-v-b
     label: My knight vs bishop
     plans: [eg-nvb-1, eg-pawns-bishop-colour]
@@ -24,7 +24,7 @@ types:
     plans: [eg-pawn-1]
   - id: queens
     label: Queens
-    plans: [eg-king-middle, gap-queens]
+    plans: [eg-queen-1, eg-king-middle]
   - id: mate-q
     label: Queen vs bare king
     plans: [mate-q]
@@ -33,10 +33,10 @@ types:
     plans: [mate-r]
   - id: minors
     label: Minor pieces
-    plans: [eg-king-middle, gap-minors]
+    plans: [eg-king-middle, eg-minors-1]
   - id: np-other
     label: No pawns, other pieces
-    plans: [gap-nopawns]
+    plans: [eg-nopawns-1]
 
 # Shown first when one side has 3 or more points more in pieces (knight or bishop 3, rook 5, queen 9).
 material:

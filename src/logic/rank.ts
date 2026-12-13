@@ -36,6 +36,7 @@ export function findSide(sideId: string, content: Content) {
 
 /** The plan ids to show, and the short line that says what the user picked. */
 export function plansFor(source: PlanSource, content: Content): { ids: string[]; context: string } {
+  if (source.kind === 'opening') return { ids: content.opening.plans, context: content.opening.context };
   if (source.kind === 'shape') {
     const { side } = findSide(source.side, content);
     return { ids: side.plans, context: side.context };

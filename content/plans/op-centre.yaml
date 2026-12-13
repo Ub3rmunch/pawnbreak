@@ -1,0 +1,15 @@
+# Plan "op-centre": opening idea 1. See README.md, "How to add a plan".
+id: op-centre
+verdict: >-
+  Start with a centre pawn: push your e-pawn or d-pawn two squares
+why: >-
+  A centre pawn takes space where the game is fought, and it opens lines
+  for your bishop and queen.
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Opening principle found in every beginner book (Seirawan, Winning
+  Chess Strategies). Not tested on our game samples.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+  arrows: [[e2, e4], [d2, d4]]

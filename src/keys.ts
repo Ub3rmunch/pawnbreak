@@ -38,6 +38,8 @@ export function handleKey(e: KeyboardEvent): boolean {
 
   switch (v.name) {
     case 'home':
+      if (k === 'o') { act('opening'); return true; }
+      if (k === 'c') { act('checklist'); return true; }
       if (k === 'm') { act('middlegame'); return true; }
       if (k === 'e') { act('endgame'); return true; }
       return false;
@@ -58,8 +60,17 @@ export function handleKey(e: KeyboardEvent): boolean {
     case 'questions':
       if (k === 'enter' && !onButton) { act('show-answers'); return true; }
       return false;
+    case 'checklist': {
+      const last = v.step >= v.answers.length;
+      if (!last && (k === 'y' || k === 'n')) { act('check', { v: k === 'y' ? 'yes' : 'no' }); return true; }
+      if (!last && v.answers[v.step] !== null && (k === 'arrowright' || (k === 'enter' && !onButton))) { act('check-next'); return true; }
+      if (k === 'arrowleft' && v.step > 0) { act('check-step', { i: String(v.step - 1) }); return true; }
+      if (last && k === 'r') { act('check-restart'); return true; }
+      return false;
+    }
     case 'plans': {
       const plan = content.plans[v.ids[v.index]];
+      if (k >= '1' && k <= '9' && v.ids[Number(k) - 1]) { act('pick', { i: String(Number(k) - 1) }); return true; }
       if (k === 'arrowright' || k === 'arrowleft') {
         const dir = k === 'arrowright' ? 1 : -1;
         if (v.showHow && plan.how) v.step = (v.step + dir + plan.how.length) % plan.how.length;
@@ -67,6 +78,7 @@ export function handleKey(e: KeyboardEvent): boolean {
         return true;
       }
       if (k === 'h' && plan.how) { act('how'); return true; }
+      if (k === 'm' && v.source.kind === 'opening' && v.index === v.ids.length - 1) { act('middlegame'); return true; }
       return false;
     }
     default:

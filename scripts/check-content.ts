@@ -2,13 +2,15 @@
 // Pure function: build-content.ts reads the files, the unit tests feed it broken inputs.
 import { Chess, validateFen } from 'chess.js';
 import type {
-  Arrow, BoardPicture, Content, EndgameGroup, EndgameGroupOption, Evidence, HowStep, Mark, Passer,
-  PieceLetter, Plan, Question, Shape, Storyboard,
+  Arrow, BoardPicture, Checklist, Content, EndgameGroup, EndgameGroupOption, Evidence, HowStep, Mark, Passer,
+  PawnPicture, PieceLetter, Plan, Question, Shape, Storyboard,
 } from '../src/types.ts';
 
 /** The YAML files, already parsed. `plans` maps each file name to its parsed plan. */
 export interface RawContent {
   shapes: unknown;
+  opening: unknown;
+  checklist: unknown;
   questions: unknown;
   endgames: unknown;
   storyboards: unknown;
@@ -156,9 +158,9 @@ export function checkContent(raw: RawContent): CheckResult {
     if (!plans[id]) fail(where, `no plan "${id}" in content/plans/`);
   };
   const reached = new Set<string>();
-  const planList = (where: string, x: unknown): string[] => {
+  const planList = (where: string, x: unknown, max = 3): string[] => {
     const ids = strList(where, x);
-    if (ids.length < 1 || ids.length > 3) fail(where, `needs 1 to 3 plans, has ${ids.length}`);
+    if (ids.length < 1 || ids.length > max) fail(where, `needs 1 to ${max} plans, has ${ids.length}`);
     ids.forEach((id) => { planExists(where, id); reached.add(id); });
     return ids;
   };
@@ -193,15 +195,52 @@ export function checkContent(raw: RawContent): CheckResult {
     if (s.sides.length === 2 && s.sides.some((sd) => !sd.label)) fail(`shapes.yaml ${s.id}`, 'with 2 sides, each needs a label');
   }
 
+  // ---- opening: a fixed list of ideas (up to 8, one per number key) ----
+  const ofile = fields('opening.yaml', raw.opening, ['context', 'plans']);
+  const opening = { context: readerText('opening.yaml context', ofile.context), plans: planList('opening.yaml plans', ofile.plans, 8) };
+
+  // ---- checklist: "Before you move" ----
+  const cfile = fields('checklist.yaml', raw.checklist, ['title', 'lead', 'steps', 'end', 'found']);
+  const ending = (key: 'end' | 'found') => {
+    const e = fields(`checklist.yaml ${key}`, cfile[key], ['title', 'text']);
+    return { title: readerText(`checklist.yaml ${key}.title`, e.title), text: readerText(`checklist.yaml ${key}.text`, e.text) };
+  };
+  const checklist: Checklist = {
+    title: readerText('checklist.yaml title', cfile.title),
+    lead: readerText('checklist.yaml lead', cfile.lead),
+    steps: list('checklist.yaml steps', cfile.steps).map((x, i) => {
+      const where = `checklist.yaml steps[${i}]`;
+      const st = fields(where, x, ['id', 'ask', 'look', 'yes']);
+      return {
+        id: str(`${where}.id`, st.id),
+        ask: readerText(`${where}.ask`, st.ask),
+        look: list(`${where}.look`, st.look).map((l, j) => readerText(`${where}.look[${j}]`, l)),
+        yes: readerText(`${where}.yes`, st.yes),
+      };
+    }),
+    end: ending('end'),
+    found: ending('found'),
+  };
+  uniqueIds('checklist.yaml steps', checklist.steps);
+  if (checklist.steps.length < 1 || checklist.steps.length > 9) fail('checklist.yaml steps', 'needs 1 to 9 steps');
+
   // ---- questions ----
   const qfile = fields('questions.yaml', raw.questions, ['questions', 'plans', 'fallback_plan']);
   const questions: Question[] = list('questions.yaml questions', qfile.questions).map((x, i) => {
     const where = `questions.yaml questions[${i}]`;
-    const q = fields(where, x, ['id', 'text', 'answers', 'default']);
+    const q = fields(where, x, ['id', 'text', 'answers', 'default', 'pictures']);
     const answers = strList(`${where}.answers`, q.answers);
     const def = str(`${where}.default`, q.default);
     if (!answers.includes(def)) fail(`${where}.default`, `"${def}" is not one of its answers`);
-    return { id: str(`${where}.id`, q.id), text: readerText(`${where}.text`, q.text), answers, default: def };
+    const pics = isObj(q.pictures) ? q.pictures : {};
+    const pictures: Record<string, PawnPicture> = {};
+    for (const a of answers) {
+      if (!(a in pics)) { fail(`${where}.pictures`, `no picture for "${a}"`); continue; }
+      const w = `${where}.pictures.${a}`, p = fields(w, pics[a], ['mine', 'theirs'], ['marks']);
+      pictures[a] = { mine: squares(`${w}.mine`, p.mine), theirs: squares(`${w}.theirs`, p.theirs), marks: squares(`${w}.marks`, p.marks ?? '') };
+    }
+    for (const k of Object.keys(pics)) if (!answers.includes(k)) fail(`${where}.pictures`, `"${k}" is not one of its answers`);
+    return { id: str(`${where}.id`, q.id), text: readerText(`${where}.text`, q.text), answers, default: def, pictures };
   });
   uniqueIds('questions.yaml', questions);
   const questionPlans = list('questions.yaml plans', qfile.plans).map((x, i) => {
@@ -324,13 +363,34 @@ export function checkContent(raw: RawContent): CheckResult {
     shrinkAfter: typeof st.shrink_after === 'number' ? st.shrink_after : (fail('settings.yaml shrink_after', 'expected a number'), 4),
   };
 
-  // Every plan must be reachable from a shape, an endgame, a question or the material rule.
+  // Every plan must be reachable from the opening, a shape, an endgame, a question or the material rule.
   for (const id of Object.keys(plans)) {
-    if (!reached.has(id)) fail(`plans/${id}.yaml`, 'no shape, endgame type or question leads to this plan');
+    if (!reached.has(id)) fail(`plans/${id}.yaml`, 'nothing leads to this plan (opening, shape, endgame type or question)');
+  }
+
+  // No dead ends: every path the user can take must end on real advice with a picture.
+  // Every plan is reachable (checked above), so each one needs a board and must not be a gap.
+  for (const [id, plan] of Object.entries(plans)) {
+    if (!plan.board) fail(`plans/${id}.yaml`, 'needs a board: every plan shows a picture');
+    if (plan.evidence === 'gap') fail(`plans/${id}.yaml`, 'is marked gap: write the advice or remove the plan');
+  }
+  // Every possible set of answers on "Describe the pawns" must bring up a plan of its own,
+  // not the fallback.
+  for (const answers of everyAnswerSet(questions)) {
+    const hit = questionPlans.some((qp) => Object.entries(qp.when).every(([q, a]) => answers[q] === a));
+    if (!hit) fail('questions.yaml plans', `no plan for the answers ${JSON.stringify(answers)}`);
   }
 
   return {
-    content: { plans, shapes, questions, questionPlans, fallbackPlan, endgames, material, groups, noPawnGroups, storyboards, settings },
+    content: { plans, shapes, opening, checklist, questions, questionPlans, fallbackPlan, endgames, material, groups, noPawnGroups, storyboards, settings },
     errors,
   };
+}
+
+/** Every combination of answers to the questions (3 x 2 x 3 x 3 x 2 = 108 today). */
+export function everyAnswerSet(questions: Question[]): Record<string, string>[] {
+  return questions.reduce<Record<string, string>[]>(
+    (sets, q) => sets.flatMap((set) => q.answers.map((a) => ({ ...set, [q.id]: a }))),
+    [{}],
+  );
 }

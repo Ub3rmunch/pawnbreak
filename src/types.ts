@@ -51,11 +51,20 @@ export interface Shape {
   sides: ShapeSide[];
 }
 
+/** A small picture of pawns only (White's view, yours at the bottom); `marks` get a red ring. */
+export interface PawnPicture {
+  mine: Square[];
+  theirs: Square[];
+  marks: Square[];
+}
+
 export interface Question {
   id: string;
   text: string;
   answers: string[];
   default: string;
+  /** One picture per answer, shown on the answer's button. */
+  pictures: Record<string, PawnPicture>;
 }
 
 /** Which plan the answers bring up: it shows when every answer in `when` is picked. */
@@ -80,7 +89,7 @@ export interface EndgameGroupOption {
   squareColours?: ('light' | 'dark')[];
 }
 
-/** A tile on the Learn page. Either opens one endgame type, or asks a question first. */
+/** An endgame group tile. Either opens one endgame type, or asks a question first. */
 export interface EndgameGroup {
   id: string;
   label: string;
@@ -105,6 +114,26 @@ export interface Storyboard {
 /** The answer on the endgame screen's "Pawns" row. */
 export type Passer = 'None' | 'Mine' | 'Theirs' | 'Both' | 'NoPawns';
 
+/** One question of "Before you move". */
+export interface CheckStep {
+  id: string;
+  ask: string;
+  /** How to check, a few short lines. */
+  look: string[];
+  /** What to do when the answer is yes. */
+  yes: string;
+}
+
+export interface Checklist {
+  title: string;
+  lead: string;
+  steps: CheckStep[];
+  /** The last screen when every answer was no. */
+  end: { title: string; text: string };
+  /** The last screen when any answer was yes. */
+  found: { title: string; text: string };
+}
+
 export interface Content {
   plans: Record<string, Plan>;
   shapes: Shape[];
@@ -115,6 +144,9 @@ export interface Content {
   material: { points: number; upPlan: string; downPlan: string };
   groups: EndgameGroup[];
   noPawnGroups: EndgameGroup[];
+  /** The Opening: a fixed list of ideas, no questions. */
+  opening: { context: string; plans: string[] };
+  checklist: Checklist;
   storyboards: Storyboard[];
   settings: { countLine: string; shrinkAfter: number };
 }

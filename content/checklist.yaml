@@ -1,0 +1,45 @@
+# "Before you move": a short check, one yes/no question at a time.
+# A "yes" shows what to do; "no" goes to the next question.
+# It ends on `end` and links nowhere else (Ahmed's call).
+title: Before you move
+lead: Four questions, in this order. Each takes a few seconds.
+steps:
+  - id: changed
+    ask: Did their last move attack something or open a line?
+    look:
+      - Look at the square it left and the square it went to.
+      - Which of your pieces can it hit now?
+      - Did it open a file or diagonal for one of their pieces behind it?
+    yes: >-
+      Before anything else, find out what it threatens. Ask: if I passed
+      this move, what would they take or which check would they give?
+  - id: loose
+    ask: Is a piece of yours attacked, or not protected at all?
+    look:
+      - Go through your pieces one by one, queen and rooks first.
+      - For each, count who attacks it and who guards it.
+    yes: >-
+      Move it, guard it, or trade it off. A piece with no guard is the
+      most common way to lose material.
+  - id: forcing
+    ask: Do you have a check, a capture or a threat?
+    look:
+      - Checks first, then captures, then threats.
+      - For each, picture their best reply.
+    yes: >-
+      Play it only if it still works after their best reply. If it does,
+      that move beats any plan.
+  - id: blunder
+    ask: After the move you want, is anything of yours left hanging?
+    look:
+      - Picture the board after your move.
+      - Which piece did it stop guarding? Which line did it open?
+    yes: >-
+      Pick another move, or guard the piece first.
+# The last screen. `end` when every answer was no; `found` when any was yes.
+end:
+  title: Nothing forcing on the board
+  text: You need a plan.
+found:
+  title: Deal with what you found first
+  text: Once nothing forcing is left, you need a plan.

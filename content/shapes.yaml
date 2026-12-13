@@ -51,7 +51,7 @@
     - id: fr-space
       label: "My chain points at them"
       context: "Your chain points at them"
-      plans: [gap-fr-space]
+      plans: [fr-space-1]
 
 - id: kid
   label: Chain d+e, deep
@@ -68,7 +68,7 @@
     - id: kid-space
       label: "My chain points at them"
       context: "Your chain points at them"
-      plans: [gap-kid-space]
+      plans: [kid-space-1]
 
 - id: sic
   label: d-pawn against c+e
@@ -85,7 +85,7 @@
     - id: sic-w
       label: "I have the c+e pawns"
       context: "You have c+e, they have d"
-      plans: [gap-sic-w]
+      plans: [sic-w-1]
 
 - id: span
   label: Locked e-pawns

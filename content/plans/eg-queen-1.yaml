@@ -1,0 +1,19 @@
+# Plan "eg-queen-1". See README.md, "How to add a plan".
+id: eg-queen-1
+verdict: >-
+  Queen endgame: push your passed pawn with the queen beside it, and
+  keep your king near your pawns
+why: >-
+  The most advanced passed pawn usually decides queen endings. The
+  danger is endless checks, so your king hides near your own pawns.
+wait_if: >-
+  their queen can check you again and again: bring your king to
+  shelter first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books. Not yet tested on strong
+  players' games.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "8/4qpkp/6p1/1P6/2Q4P/6P1/5PK1/8 w - - 0 40"
+  arrows: [[c4, c6], [b5, b6]]

@@ -5,22 +5,40 @@ questions:
     text: The d- and e-pawns are
     answers: ["Open", "Half-open", "Locked"]
     default: "Locked"
+    pictures:   # files b-g, ranks 3-6 are shown; your pawns (mine) at the bottom; marks = red ring
+      "Open": {mine: b3 c3 f3 g3, theirs: b6 c6 f6 g6}
+      "Half-open": {mine: b3 c3 d4 f3, theirs: b6 c6 e6 f6}
+      "Locked": {mine: b3 c3 d4 e5, theirs: b6 c6 d5 e6}
   - id: ho
     text: Is there a file with only their pawn on it?
     answers: ["Yes", "No"]
     default: "No"
+    pictures:   # files b-g, ranks 3-6 are shown; your pawns (mine) at the bottom; marks = red ring
+      "Yes": {mine: b3 d4 e3 f3, theirs: b6 c6 d5 f6, marks: c6}
+      "No": {mine: b3 c3 d4 e3, theirs: b6 c6 d5 e6}
   - id: passer
     text: Does anyone have a pawn nobody can stop?
     answers: ["None", "Mine", "Theirs"]
     default: "None"
+    pictures:   # files b-g, ranks 3-6 are shown; your pawns (mine) at the bottom; marks = red ring
+      "None": {mine: c4 e4, theirs: c5 e5}
+      "Mine": {mine: c4 e4 g5, theirs: c5 e5}
+      "Theirs": {mine: c4 e4, theirs: c5 e5 b4, marks: b4}
   - id: space
     text: Whose pawns are further up the board?
     answers: ["Mine", "Equal", "Theirs"]
     default: "Equal"
+    pictures:   # files b-g, ranks 3-6 are shown; your pawns (mine) at the bottom; marks = red ring
+      "Mine": {mine: c4 d5 e4, theirs: c6 d6 e5}
+      "Equal": {mine: c3 d4 e3, theirs: c6 d5 e6}
+      "Theirs": {mine: c4 d4 e3, theirs: c5 d5 e4}
   - id: weak
     text: Do they have a lonely or backward pawn?
     answers: ["Yes", "No"]
     default: "No"
+    pictures:   # files b-g, ranks 3-6 are shown; your pawns (mine) at the bottom; marks = red ring
+      "Yes": {mine: b3 e3 f3, theirs: b6 d5 f6, marks: d5}
+      "No": {mine: b3 d4 e3, theirs: b6 c6 d5}
 
 # Which plans the answers bring up. A plan shows when every answer in its "when" is picked.
 # The app shows up to 3, best evidence first; for equal evidence, this list's order decides.
@@ -39,6 +57,11 @@ plans:
     when: {passer: "Theirs"}
   - plan: q-open-centre
     when: {centre: "Open"}
+  - plan: q-half-centre
+    when: {centre: "Half-open"}
+  - plan: q-more-space
+    when: {space: "Mine"}
 
-# Shown when no plan above matches the answers.
+# Shown if no plan above matches. scripts/check-content.ts fails the build if any set of answers
+# needs it, so it is only a safety net.
 fallback_plan: q-open-centre

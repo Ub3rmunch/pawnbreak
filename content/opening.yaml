@@ -1,0 +1,4 @@
+# The Opening: no questions, straight to these ideas, in this order.
+# Ideas for any opening, from the first move until every piece is out.
+context: Any opening
+plans: [op-centre, op-pieces, op-castle, op-once, op-rooks, op-done]

@@ -11,3 +11,7 @@ wait_if: >-
 evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   A textbook rule from endgame books.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "3r1k2/pp3p1p/6p1/4n3/8/8/PP3PPP/3R2K1 w - - 0 30"
+  arrows: [[d1, e1], [h2, h4]]

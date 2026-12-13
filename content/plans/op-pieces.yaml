@@ -1,0 +1,18 @@
+# Plan "op-pieces": opening idea 2. See README.md, "How to add a plan".
+id: op-pieces
+verdict: >-
+  Bring out your knights toward the centre, then your bishops
+why: >-
+  Knights are slow, so start them early. A knight in the middle reaches
+  twice as many squares as one on the edge. Bishops know their best
+  squares once the pawns have moved.
+wait_if: >-
+  their move threatens something: answer that first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Opening principle found in every beginner book (Seirawan, Winning
+  Chess Strategies). Not tested on our game samples.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+  arrows: [[g1, f3], [b1, c3], [f1, c4]]

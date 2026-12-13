@@ -4,19 +4,20 @@ import './style/base.css';
 import './style/screens.css';
 import './style/plans.css';
 import { act, openStoryboard } from './actions.ts';
+import { highlightSquares } from './board/board.ts';
 import { pieceSprite } from './board/sprite.ts';
 import { content } from './content.ts';
 import { esc } from './html.ts';
 import { handleKey } from './keys.ts';
 import { endgameScreen, groupSheet } from './screens/endgame.ts';
+import { checklistScreen } from './screens/checklist.ts';
 import { breadcrumbs } from './screens/header.ts';
 import { historyScreen } from './screens/history.ts';
 import { homeScreen } from './screens/home.ts';
-import { learnScreen, learnShapeScreen } from './screens/learn.ts';
 import { middlegameScreen, sideSheet } from './screens/middlegame.ts';
 import { plansScreen } from './screens/plans.ts';
 import { questionsScreen } from './screens/questions.ts';
-import { app, clock } from './state.ts';
+import { app, clock, startHistory } from './state.ts';
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
@@ -29,8 +30,7 @@ function screen(): string {
     case 'endgame': return endgameScreen(v.passer, v.pieces);
     case 'plans': return plansScreen(v);
     case 'history': return historyScreen();
-    case 'learn': return learnScreen();
-    case 'learn-shape': return learnShapeScreen(v.index);
+    case 'checklist': return checklistScreen(v);
   }
 }
 
@@ -41,10 +41,8 @@ export function render(): void {
   $('#main').innerHTML = html;
   $('#trail').innerHTML = breadcrumbs();
   const v = app.view.name;
-  $('#nLearn').classList.toggle('on', v === 'learn' || v === 'learn-shape');
   $('#nRecent').classList.toggle('on', v === 'history');
   $('#timer').hidden = !(app.debug && clock.running());
-  $('#dbgT').textContent = 'Debug mode: ' + (app.debug ? 'on' : 'off');
   $('#dbgT').setAttribute('aria-pressed', String(app.debug));
   $('#dbgBox').style.display = app.debug ? 'contents' : 'none';
 }
@@ -61,10 +59,16 @@ function start(): void {
     act(button.dataset.a!, { ...button.dataset });
     render();
   });
+  // Hovering a board word in plan text ("c-file", "their c-pawn") lights up its squares on the big board.
+  const boardOf = () => document.querySelector<SVGSVGElement>('.bpane .frame svg');
+  document.addEventListener('mouseover', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('.term');
+    const svg = boardOf();
+    if (svg) highlightSquares(svg, t?.dataset.sq?.split(' ') ?? []);
+  });
   document.addEventListener('keydown', (e) => { if (handleKey(e)) render(); });
 
   $('#brand').onclick = () => { act('home'); render(); };
-  $('#nLearn').onclick = () => { act('learn'); render(); };
   $('#nRecent').onclick = () => { act('history'); render(); };
   $('#dbgT').onclick = () => { act('debug'); render(); };
   $('#reset').onclick = () => { act('clear-history'); render(); };
@@ -76,6 +80,7 @@ function start(): void {
   // The debug timer ticks while the user looks for a plan.
   setInterval(() => { if (app.debug && clock.running()) $('#timer').textContent = clock.seconds() + ' s'; }, 500);
 
+  startHistory(render);
   render();
 
   // Keep a copy of the app for offline use (only in the built site, not while developing).

@@ -1,0 +1,20 @@
+# Plan "eg-nopawns-1". See README.md, "How to add a plan".
+id: eg-nopawns-1
+verdict: >-
+  No pawns left: most of these endings are draws. Defending, keep your
+  king in the middle and your piece next to it
+why: >-
+  Without pawns only a big material edge wins. A lone piece far from
+  its king gets trapped; next to the king it is safe.
+wait_if: >-
+  you are the side with more: push their king to the edge, the way the
+  rook mate does
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook rule from endgame books. Not yet tested on strong
+  players' games.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "8/4k3/8/8/3NK3/8/7r/8 w - - 0 60"
+  arrows: []
+  marks: [[d4, hold], [e4, hold]]

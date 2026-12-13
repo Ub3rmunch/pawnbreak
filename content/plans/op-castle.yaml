@@ -1,0 +1,17 @@
+# Plan "op-castle": opening idea 3. See README.md, "How to add a plan".
+id: op-castle
+verdict: >-
+  Castle early, usually on the king's side
+why: >-
+  The centre files open first. A king left in the middle gets hit when
+  they do. Castling also brings a rook toward the centre.
+wait_if: >-
+  the centre is still locked by pawns: you have a few moves to spare
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Opening principle found in every beginner book (Seirawan, Winning
+  Chess Strategies). Not tested on our game samples.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5"
+  arrows: [[e1, g1], [h1, f1]]

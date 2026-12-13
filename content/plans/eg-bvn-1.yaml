@@ -8,3 +8,7 @@ why: >-
 evidence: thin   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   Held on two smaller samples, not yet on the main test.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "6k1/p2n1ppp/1p6/8/8/1P1B4/P4PPP/6K1 w - - 0 30"
+  arrows: [[a2, a4], [h2, h4]]

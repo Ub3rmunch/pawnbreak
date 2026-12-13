@@ -17,13 +17,15 @@ export function openPlans(source: PlanSource): void {
   const seenBefore = Object.fromEntries(ids.map((id) => [id, seen[id] || 0]));
   seen[ids[0]] = (seen[ids[0]] || 0) + 1;
   save('seen', seen);
-  const history = load('history');
-  history.unshift({ at: Date.now(), context, source, first: content.plans[ids[0]].verdict, secs, helped: null });
-  save('history', history.slice(0, HISTORY_LIMIT));
+  if (source.kind !== 'opening') { // the Opening is reading, not a lookup: keep it out of History
+    const history = load('history');
+    history.unshift({ at: Date.now(), context, source, first: content.plans[ids[0]].verdict, secs, helped: null });
+    save('history', history.slice(0, HISTORY_LIMIT));
+  }
   go({ name: 'plans', source, ids, context, index: 0, showHow: false, step: 0, seenBefore, whyOpen: false, secs });
 }
 
-/** Opens an endgame type from the endgame screen or from Learn. */
+/** Opens an endgame type from the endgame screen. */
 function openEndgame(type: string, first?: string[], label?: string): void {
   const v = app.view;
   const onEndgameScreen = v.name === 'endgame';
@@ -55,11 +57,22 @@ export function act(action: string, d: Data = {}): void {
   const v = app.view;
   switch (action) {
     case 'home': clock.stop(); go({ name: 'home' }); break;
+    case 'opening': clock.start(); openPlans({ kind: 'opening' }); break;
     case 'middlegame': clock.start(); go({ name: 'middlegame' }); break;
     case 'endgame': clock.start(); go({ name: 'endgame', passer: 'None', pieces: noPieces() }); break;
-    case 'learn': go({ name: 'learn' }); break;
     case 'history': go({ name: 'history' }); break;
-    case 'learn-shape': go({ name: 'learn-shape', index: Number(d.i) }); break;
+    case 'checklist': go({ name: 'checklist', step: 0, answers: content.checklist.steps.map(() => null) }); break;
+
+    // "Before you move". "No" goes straight on; "yes" shows what to do, then "next" goes on.
+    case 'check': {
+      if (v.name !== 'checklist' || v.step >= v.answers.length) break;
+      v.answers[v.step] = d.v === 'yes';
+      if (d.v === 'no') v.step++;
+      break;
+    }
+    case 'check-next': if (v.name === 'checklist') v.step = Math.min(v.step + 1, v.answers.length); break;
+    case 'check-step': if (v.name === 'checklist') v.step = Number(d.i); break;
+    case 'check-restart': if (v.name === 'checklist') Object.assign(v, { step: 0, answers: v.answers.map(() => null) }); break;
 
     case 'shape': { // a shape tile: one side opens plans, two sides ask which side first
       const shape = content.shapes[Number(d.i)];
@@ -97,13 +110,6 @@ export function act(action: string, d: Data = {}): void {
       }
       break;
     }
-    case 'group': { // a Learn endgame tile
-      const g = [...content.groups, ...content.noPawnGroups].find((x) => x.id === d.id);
-      if (!g) break;
-      if (g.type) openEndgame(g.type);
-      else { app.sheet = { kind: 'group', group: g.id }; focusSoon('.eopt'); }
-      break;
-    }
     case 'end': openEndgame(d.id!); break;
 
     case 'pick': if (v.name === 'plans') Object.assign(v, { index: Number(d.i), showHow: false, step: 0, whyOpen: false }); break;
@@ -116,7 +122,6 @@ export function act(action: string, d: Data = {}): void {
       if (d.to === 'middlegame') go({ name: 'middlegame' });
       else if (d.to === 'endgame') go({ name: 'endgame', passer: src?.kind === 'endgame' ? src.passer : 'None', pieces: (src?.kind === 'endgame' && src.pieces) || noPieces() });
       else if (d.to === 'questions') go({ name: 'questions', answers: src?.kind === 'questions' ? { ...src.answers } : defaultAnswers(content) });
-      else if (d.to === 'learn') go({ name: 'learn' });
       break;
     }
 
@@ -136,7 +141,7 @@ export function act(action: string, d: Data = {}): void {
     case 'export': download(`pawnbreak-history-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exportAll(), null, 2)); break;
 
     case 'debug': app.debug = !app.debug; save('debug', app.debug); break;
-    case 'clear-history': save('seen', {}); save('history', []); app.back = []; clock.stop(); app.view = { name: 'home' }; app.sheet = null; break;
+    case 'clear-history': save('seen', {}); save('history', []); clock.stop(); go({ name: 'home' }); break;
   }
 }
 
@@ -149,10 +154,8 @@ export function openStoryboard(id: string): void {
     seen[s.seenBefore] = Math.max(seen[s.seenBefore] || 0, content.settings.shrinkAfter);
     save('seen', seen);
   }
-  app.back = [{ name: 'home' }];
-  app.sheet = null;
   clock.start();
-  if (s.shapeSide) { app.view = { name: 'middlegame' }; openPlans({ kind: 'shape', side: s.shapeSide }); }
-  else if (s.answers) { app.view = { name: 'questions', answers: { ...s.answers } }; }
-  else { app.view = { name: 'endgame', passer: s.passedPawns ?? 'None', pieces: noPieces() }; openPlans({ kind: 'endgame', end: s.endgame!, passer: s.passedPawns ?? 'None' }); }
+  if (s.shapeSide) { go({ name: 'middlegame' }); openPlans({ kind: 'shape', side: s.shapeSide }); }
+  else if (s.answers) { go({ name: 'questions', answers: { ...s.answers } }); }
+  else { go({ name: 'endgame', passer: s.passedPawns ?? 'None', pieces: noPieces() }); openPlans({ kind: 'endgame', end: s.endgame!, passer: s.passedPawns ?? 'None' }); }
 }

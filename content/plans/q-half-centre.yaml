@@ -1,0 +1,21 @@
+# Plan "q-half-centre". See README.md, "How to add a plan".
+id: q-half-centre
+verdict: >-
+  Put a rook on the centre file that holds only their pawn, and plant a
+  knight on the square your centre pawn guards
+why: >-
+  With one centre pawn each, each side gets a centre file to use. Your
+  centre pawn guards a square in the middle that their pawns can no
+  longer chase a piece from, so a knight there is strong.
+wait_if: >-
+  they can trade off your knight at once: bring a second piece to back
+  it up first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook plan from structure books (Flores Rios, Chess
+  Structures). Not yet tested on strong players' games.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "rnbq1rk1/ppp1bppp/4pn2/8/3P4/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 8"
+  arrows: [[f1, e1], [f3, e5]]
+  marks: [[e6, target]]

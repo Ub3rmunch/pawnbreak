@@ -1,0 +1,18 @@
+# Plan "q-more-space". See README.md, "How to add a plan".
+id: q-more-space
+verdict: >-
+  More room: keep pieces on, avoid trades, and push on the side your
+  pawns point to
+why: >-
+  The cramped side has nowhere good for its pieces. Each trade gives
+  them room to breathe, so keep the pieces and gain more ground.
+wait_if: >-
+  their pieces already hit your pawns: deal with that first
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  A textbook plan (Nimzowitsch, My System; Flores Rios, Chess
+  Structures). Not yet tested on strong players' games.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r1bq1rk1/pppnbppp/3p1n2/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 9"
+  arrows: [[b2, b4], [c4, c5]]

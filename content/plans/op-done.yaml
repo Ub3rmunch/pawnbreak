@@ -1,0 +1,16 @@
+# Plan "op-done": opening idea 6, the last one. See README.md, "How to add a plan".
+id: op-done
+verdict: >-
+  The opening is over once you have castled, all knights and bishops
+  are out and your rooks see each other
+why: >-
+  From here the plan comes from the pawns: open Middlegame and pick
+  their shape.
+evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
+evidence_note: >-
+  Opening principle found in every beginner book (Seirawan, Winning
+  Chess Strategies). Not tested on our game samples.
+you_play: white   # the board is drawn from this side
+board:
+  fen: "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NPBN2/PPP1QPPP/3R1RK1 b - - 2 9"
+  arrows: []

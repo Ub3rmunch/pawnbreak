@@ -1,8 +1,8 @@
 # Plan "carl-maj-1". See README.md, "How to add a plan".
 id: carl-maj-1
 verdict: >-
-  Play on the kingside: put a knight on the central square in front of
-  your e-pawn and bring pieces toward their king
+  Play on the kingside: plant a knight in the centre and bring pieces
+  toward their king
 why: >-
   Your pawns don't give you queenside play, so your chances are on the
   other wing, where they have fewer defenders.
@@ -12,3 +12,8 @@ evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   Strong players (1,800 to 2,200) chose this 16 points more often in
   this shape than in others.
+you_play: black   # the board is drawn from this side
+board:
+  fen: "r2q1rk1/pp1nbppp/2p2n2/3p1b2/3P4/2NBPN2/PPQ2PPP/R4RK1 b - - 0 11"
+  arrows: [[f6, e4], [d7, f6]]
+  marks: [[e4, hold]]
