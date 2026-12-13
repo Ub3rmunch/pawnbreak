@@ -153,8 +153,9 @@ export function swapSides(mine: Square[], theirs: Square[]): [Square[], Square[]
 }
 
 /** One piece on one square, for the home tiles. */
-export function singlePiece(code: string, dark: boolean): string {
-  return `<svg class="sq" viewBox="0 0 1 1" aria-hidden="true"><rect width="1" height="1" fill="${dark ? 'var(--sq)' : 'var(--cream)'}"/><use href="#p${code}" width="1" height="1"/></svg>`;
+/** One piece on one square. `square` is any CSS colour (home uses each phase's colour). */
+export function singlePiece(code: string, square: string): string {
+  return `<svg class="sq" viewBox="0 0 1 1" aria-hidden="true"><rect width="1" height="1" fill="${square}"/><use href="#p${code}" width="1" height="1"/></svg>`;
 }
 
 /** A row of black piece icons with optional square-colour swatches under them (endgame groups). */

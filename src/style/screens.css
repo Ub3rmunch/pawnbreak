@@ -9,14 +9,7 @@
 .home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:980px}
 .home .tile{min-height:clamp(190px,28vw,280px);justify-content:flex-end;padding:20px}
 .home .tile .name{font-size:var(--fs-2xl)}
-.home .tile small{color:#1d2216;font-size:var(--fs-s)}
-/* Each phase has its colour; dark text and keys on it. */
-.home .tile{color:#1d2216}
-.home .tile:nth-child(1){background:var(--opening)}.home .tile:nth-child(2){background:var(--middlegame)}.home .tile:nth-child(3){background:var(--endgame)}
-.home .tile:hover{filter:brightness(1.07)}
-.home .tile kbd{background:transparent;color:#1d2216;border-color:rgba(29,34,22,.45)}
-.home .tile:focus-visible{outline-color:var(--edge)}.home .tile:active{box-shadow:inset 0 0 0 4px var(--edge)}
-/* Phones: one tile per row, picture beside the name, so three phases still fit on the first screen. */
+.home .tile small{color:var(--mute);font-size:var(--fs-s)}
 @media(max-width:600px){.home{grid-template-columns:minmax(0,1fr);gap:8px}.home .tile{min-height:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:2px;align-items:end;padding:12px}.home .tile .sq{grid-row:1/3;width:64px}.home .tile small{align-self:start}}
 .sq{width:clamp(80px,11vw,120px);aspect-ratio:1;display:block;border-radius:2px}
 .rows{max-width:980px;margin-top:12px;display:flex;flex-direction:column;gap:2px}
