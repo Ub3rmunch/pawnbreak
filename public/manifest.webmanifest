@@ -1,0 +1,15 @@
+{
+  "name": "Pawnbreak",
+  "short_name": "Pawnbreak",
+  "description": "A plan for a quiet chess position in a few taps.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4e6e3c",
+  "theme_color": "#4e6e3c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

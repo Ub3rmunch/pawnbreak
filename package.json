@@ -1,0 +1,38 @@
+{
+  "name": "pawnbreak",
+  "version": "0.1.0",
+  "description": "Pawnbreak: a plan for a quiet chess position in a few taps.",
+  "scripts": {
+    "content": "node scripts/build-content.ts",
+    "dev": "npm run content && vite",
+    "build": "npm run content && tsc --noEmit && vite build && node scripts/check-size.ts",
+    "preview": "vite preview",
+    "test": "npm run content && vitest run",
+    "e2e": "playwright test",
+    "e2e:update": "playwright test --update-snapshots",
+    "check": "npm run build && npm test && npm run e2e"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ub3rmunch/pawnbreak.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ub3rmunch/pawnbreak/issues"
+  },
+  "homepage": "https://github.com/ub3rmunch/pawnbreak#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^26.6.12",
+    "chess.js": "^1.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,59 @@
+# On every push to main: check the content, run all tests, and publish the site to GitHub Pages.
+# If any step fails, nothing is published and the live site keeps the last good version.
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to push the built site to the gh-pages branch
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  check-and-publish:
+    runs-on: ubuntu-latest
+    # The official Playwright image: the same browser and fonts every run, so screenshots match.
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install
+        run: npm ci
+
+      - name: Content check, type check, build, size budget
+        run: npm run build
+
+      - name: Unit tests (content, logic, phase 4 cases)
+        run: npm test
+
+      - name: Browser tests (storyboards, keys, accessibility, looks, layout, offline)
+        run: npx playwright test
+
+      - name: Keep the test report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+      - name: Publish to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
