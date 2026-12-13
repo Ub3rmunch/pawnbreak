@@ -6,7 +6,7 @@
   --opening:#f6cf57;--middlegame:#ff9f1a;--endgame:#f2836b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--felt);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+body{margin:0;background:var(--felt);color:var(--ink);font:17px/1.65 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 button{font:inherit;color:inherit;cursor:pointer;border-radius:3px}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
 h1,h2,h3,.word{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:82%;font-weight:850;letter-spacing:.005em}
