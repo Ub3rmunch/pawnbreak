@@ -42,7 +42,10 @@ function boardPane(v: PlansView, p: Plan): string {
 function planCard(v: PlansView, id: string, i: number): string {
   const p = content.plans[id];
   const open = i === v.index;
-  const header = `<div class="hd"><span class="n">${i + 1}</span><span class="v">${rich(p.verdict, p, open)}</span></div>`;
+  // Opening ideas come in order, so they get numbers. Other plans are alternatives:
+  // numbers would read as steps of one plan (Ahmed), so they get none.
+  const badge = v.source.kind === 'opening' ? `<span class="n">${i + 1}</span>` : '';
+  const header = `<div class="hd">${badge}<span class="v">${rich(p.verdict, p, open)}</span></div>`;
   if (!open) return `<button class="idea" data-a="pick" data-i="${i}">${header}</button>`;
 
   const seen = v.seenBefore[id] || 0;
@@ -70,9 +73,13 @@ function planCard(v: PlansView, id: string, i: number): string {
 export function plansScreen(v: PlansView): string {
   const p = content.plans[v.ids[v.index]];
   const countLine = v.source.kind === 'endgame' && v.source.passer !== 'NoPawns' ? `<div class="count">${esc(content.settings.countLine)}</div>` : '';
-  const keys = v.ids.length > 1 ? `<p class="keys"><kbd>←</kbd> <kbd>→</kbd> or <kbd>1</kbd>–<kbd>${v.ids.length}</kbd> switch plans</p>` : '';
+  const ordered = v.source.kind === 'opening';
+  const keys = v.ids.length > 1
+    ? `<p class="keys"><kbd>←</kbd> <kbd>→</kbd>${ordered ? ` or <kbd>1</kbd>–<kbd>${v.ids.length}</kbd>` : ''} switch ${ordered ? 'ideas' : 'plans'}</p>` : '';
+  // Alternatives, not steps: an "or" between the cards says so.
+  const cards = v.ids.map((id, i) => planCard(v, id, i)).join(ordered ? '' : '<p class="or" aria-hidden="true">or</p>');
   const timing = app.debug && v.secs != null ? `<p class="dbg">Found in ${v.secs} s</p>` : '';
-  return `<div class="plans"><section class="blist" aria-label="Plans">${countLine}${v.ids.map((id, i) => planCard(v, id, i)).join('')}
+  return `<div class="plans"><section class="blist" aria-label="Plans">${countLine}${cards}
   ${keys}${timing}</section>
   <section class="bpane" aria-label="Board">${boardPane(v, p)}</section></div>`;
 }
