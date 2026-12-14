@@ -88,7 +88,7 @@
   {
    "structure": "french",
    "role": "chain-base",
-   "side": "fr-base",
+   "side": "chain-q",
    "first_plan": "fr-base-1",
    "phase4b_result": "S-FR-base +14",
    "examples": [
@@ -109,8 +109,8 @@
   {
    "structure": "french",
    "role": "space",
-   "side": "fr-space",
-   "first_plan": "fr-space-1",
+   "side": "chain-k",
+   "first_plan": "kid-base-1",
    "phase4b_result": "S-FR-space failed (-7): no plan",
    "examples": [
     {
@@ -130,7 +130,7 @@
   {
    "structure": "kid",
    "role": "chain-base",
-   "side": "kid-base",
+   "side": "chain-k",
    "first_plan": "kid-base-1",
    "phase4b_result": "S-KID-base +25",
    "examples": [
@@ -151,8 +151,8 @@
   {
    "structure": "kid",
    "role": "space",
-   "side": "kid-space",
-   "first_plan": "kid-space-1",
+   "side": "chain-q",
+   "first_plan": "fr-base-1",
    "phase4b_result": "S-KID-space failed (-2): no plan",
    "examples": [
     {

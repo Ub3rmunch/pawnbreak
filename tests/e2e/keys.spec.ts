@@ -25,9 +25,9 @@ test('middlegame: M, a shape number, a side number, arrows, H, Esc', async ({ pa
   await expect(page.getByRole('heading', { name: 'Which shape are your pawns in?' })).toBeVisible();
 });
 
-test('a single-side shape opens plans straight away (key 6)', async ({ page }) => {
+test('a single-side shape opens plans straight away (key 5)', async ({ page }) => {
   await page.keyboard.press('m');
-  await page.keyboard.press('6');
+  await page.keyboard.press('5');
   await expect(verdict(page)).toContainText('reroute');
 });
 

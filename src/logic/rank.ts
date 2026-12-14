@@ -28,7 +28,7 @@ export function plansForAnswers(answers: Answers, content: Content): string[] {
 /** Finds a shape side by id, with its shape and its position (0 or 1) in the shape. */
 export function findSide(sideId: string, content: Content) {
   for (const shape of content.shapes) {
-    const index = shape.sides.findIndex((s) => s.id === sideId);
+    const index = shape.sides.findIndex((s) => s.id === sideId || s.was?.includes(sideId));
     if (index >= 0) return { shape, side: shape.sides[index], index };
   }
   throw new Error(`No shape side "${sideId}"`);

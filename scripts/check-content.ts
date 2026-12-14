@@ -177,18 +177,19 @@ export function checkContent(raw: RawContent): CheckResult {
       spot: readerText(`${where}.spot`, s.spot),
       sides: list(`${where}.sides`, s.sides).map((y, j) => {
         const w = `${where}.sides[${j}]`;
-        const sd = fields(w, y, ['id', 'label', 'context', 'plans']);
+        const sd = fields(w, y, ['id', 'label', 'context', 'plans'], ['was']);
         return {
           id: str(`${w}.id`, sd.id),
           label: typeof sd.label === 'string' ? sd.label : '',
           context: readerText(`${w}.context`, sd.context),
           plans: planList(`${w}.plans`, sd.plans),
+          ...(sd.was === undefined ? {} : { was: list(`${w}.was`, sd.was).map((v, k) => str(`${w}.was[${k}]`, v)) }),
         };
       }),
     };
   });
   uniqueIds('shapes.yaml', shapes);
-  uniqueIds('shapes.yaml sides', shapes.flatMap((s) => s.sides));
+  uniqueIds('shapes.yaml sides', shapes.flatMap((s) => s.sides.flatMap((sd) => [sd, ...(sd.was ?? []).map((id) => ({ id }))])));
   if (shapes.length > 9) fail('shapes.yaml', 'at most 9 shapes: the keys 1 to 9 pick them');
   for (const s of shapes) {
     if (s.sides.length < 1 || s.sides.length > 2) fail(`shapes.yaml ${s.id}`, 'needs 1 or 2 sides');

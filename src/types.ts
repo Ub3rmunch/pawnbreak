@@ -39,6 +39,7 @@ export interface ShapeSide {
   label: string;
   context: string;
   plans: string[];
+  was?: string[]; // old ids of this side, so History saved before a rename still opens
 }
 
 export interface Shape {

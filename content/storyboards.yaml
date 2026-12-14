@@ -31,7 +31,7 @@
   situation: >-
     Move 22, Black. Pawns are locked in the middle and every move feels
     like a waiting move.
-  shape_side: kid-base
+  shape_side: chain-k
 
 - id: MG5-c-file
   phase: Late middlegame
