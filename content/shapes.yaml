@@ -37,7 +37,7 @@
       plans: [carl-maj-1]
 
 - id: fr
-  label: Centre chain, halfway
+  label: Chain aimed at the kingside
   mine: a2 b2 c2 d4 e3 f2 g2 h2
   theirs: a7 b7 c7 d5 e4 f7 g7 h7
   spot: >-
@@ -46,32 +46,32 @@
   sides:
     - id: fr-base
       label: "Their chain points at me"
-      context: "Their chain points at you"
+      context: "Their chain aims at your kingside"
       plans: [fr-base-1]
     - id: fr-space
       label: "My chain points at them"
-      context: "Your chain points at them"
+      context: "Your chain aims at their kingside"
       plans: [fr-space-1]
 
 - id: kid
-  label: Centre chain, deep
+  label: Chain aimed at the queenside
   mine: a2 b2 c2 d3 e4 f2 g2 h2
   theirs: a7 b7 c7 d4 e5 f7 g7 h7
   spot: >-
-    Like the middle chain, but one side's chain reaches deep into the
-    other camp. Comes from the King's Indian and some Old Indian lines.
+    Two locked chains; the front one points at the queenside of the
+    other side. Comes from the King's Indian and some Old Indian lines.
   sides:
     - id: kid-base
       label: "Their chain points at me"
-      context: "Their chain points at you"
+      context: "Their chain aims at your queenside"
       plans: [kid-base-1, wing-pawns-point]
     - id: kid-space
       label: "My chain points at them"
-      context: "Your chain points at them"
+      context: "Your chain aims at their queenside"
       plans: [kid-space-1]
 
 - id: sic
-  label: d-pawn against c+e
+  label: Two centre pawns against one
   mine: a3 b4 d3 e3 f2 g2 h2
   theirs: a7 b7 c7 e5 f7 g7 h7
   spot: >-
@@ -79,12 +79,12 @@
     e-pawns. The classic Sicilian shape.
   sides:
     - id: sic
-      label: "I have the d-pawn"
-      context: "You have d, they have c+e"
+      label: "I have the two"
+      context: "You have two centre pawns, they have one"
       plans: [sic-1, hit-guarded-pawn]
     - id: sic-w
-      label: "I have the c+e pawns"
-      context: "You have c+e, they have d"
+      label: "I have the one"
+      context: "You have one centre pawn, they have two"
       plans: [sic-w-1]
 
 - id: span
