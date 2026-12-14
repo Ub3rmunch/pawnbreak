@@ -7,7 +7,7 @@ why: >-
   Your chain points at their king's side, so you have more room there.
   Pushing that pawn opens a line at their king.
 wait_if: >-
-  they are hitting your centre pawns with everything: defend the base
+  they are hitting your center pawns with everything: defend the base
   of your chain first
 evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-

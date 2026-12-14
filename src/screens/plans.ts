@@ -52,8 +52,8 @@ function planCard(v: PlansView, id: string, i: number): string {
   const shrunk = seen >= content.settings.shrinkAfter && !v.whyOpen; // seen often: show the verdict only
   let body = header;
   if (app.debug) {
-    const [word, colour] = EVIDENCE_LABEL[p.evidence];
-    body += `<p class="dbg"><span style="color:${colour}">● ${word}.</span> ${esc(p.evidenceNote)}</p>`;
+    const [word, color] = EVIDENCE_LABEL[p.evidence];
+    body += `<p class="dbg"><span style="color:${color}">● ${word}.</span> ${esc(p.evidenceNote)}</p>`;
   }
   if (shrunk) {
     body += `<p class="seen">You've seen this ${seen} times.</p><div class="acts"><button class="ghost" data-a="why">Why, and when to wait</button></div>`;

@@ -1,4 +1,4 @@
-// Accessibility: axe-core checks each screen for missing labels and colour contrast under WCAG AA.
+// Accessibility: axe-core checks each screen for missing labels and color contrast under WCAG AA.
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { openApp, openStoryboard, tile } from './helpers.ts';
@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => { await openApp(page); });
 
 test('home', async ({ page }) => { await noViolations(page); });
 test('middlegame', async ({ page }) => { await tile(page, 'Middlegame').click(); await noViolations(page); });
-test('side sheet', async ({ page }) => { await tile(page, 'Middlegame').click(); await tile(page, 'Lone centre pawn').click(); await noViolations(page); });
+test('side sheet', async ({ page }) => { await tile(page, 'Middlegame').click(); await tile(page, 'Lone center pawn').click(); await noViolations(page); });
 test('questions', async ({ page }) => { await tile(page, 'Middlegame').click(); await tile(page, 'None of these').click(); await noViolations(page); });
 test('endgame', async ({ page }) => { await tile(page, 'Endgame').click(); await tile(page, 'I have one').click(); await noViolations(page); });
 test('plans', async ({ page }) => { await openStoryboard(page, 'Early middlegame: a shape you know'); await noViolations(page); });

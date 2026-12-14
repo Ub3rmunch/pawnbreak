@@ -1,5 +1,5 @@
 // Draws the Pawnbreak piece set into src/board/pieces/*.svg. Run: node scripts/make-pieces.ts
-// White and black pieces are the same drawing in opposite colours: same outline, same inner lines.
+// White and black pieces are the same drawing in opposite colors: same outline, same inner lines.
 // The pawn's diamond head matches the logo (public/logo.svg).
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -34,7 +34,7 @@ function draw(parts: Part[], fill: string, ink: string): string {
   const shapes = parts.map((p) => shape(p, fill)).join('');
   const g = (stroke: string, width: number, body: string) =>
     `<g stroke="${stroke}" stroke-width="${width}" stroke-linejoin="miter" stroke-miterlimit="10">${body}</g>`;
-  // 1. a dark outline round the whole piece (same for both colours), 2. the parts with lines in the ink colour, 3. details.
+  // 1. a dark outline round the whole piece (same for both colors), 2. the parts with lines in the ink color, 3. details.
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">${g(DARK, 3.6, shapes)}${g(ink, 1.5, shapes)}${parts.map((p) => detail(p, ink)).join('')}</svg>\n`;
 }
 

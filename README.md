@@ -37,7 +37,7 @@ src/
   board/          the one board every picture uses, and the piece drawings
   text/rich.ts    plan text: piece words become piece pictures, board words ("c-file") light up on hover
   screens/        one file per screen: home, middlegame, questions, endgame, plans, history, checklist
-  style/          colours, fonts and layout (colour names at the top of base.css)
+  style/          colors, fonts and layout (color names at the top of base.css)
   sw-template.js  the offline copy (service worker)
 public/           logo, icons, fonts, install manifest
 tests/

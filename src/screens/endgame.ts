@@ -56,7 +56,7 @@ export function findGroup(id: string): EndgameGroup {
 export function groupSheet(groupId: string): string {
   const g = findGroup(groupId);
   const tiles = (g.options ?? []).map((o, i) =>
-    `<button class="tile eopt" data-a="end" data-id="${o.type}">${pieceIcons(o.icons, o.squareColours)}<span class="name">${esc(o.label)}</span><kbd>${i + 1}</kbd></button>`).join('');
+    `<button class="tile eopt" data-a="end" data-id="${o.type}">${pieceIcons(o.icons, o.squareColors)}<span class="name">${esc(o.label)}</span><kbd>${i + 1}</kbd></button>`).join('');
   return `<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(g.ask)}" data-stop="1">
   <h2 style="margin-bottom:16px">${esc(g.ask)}</h2>
   <div class="sides">${tiles}</div></div></div>`;

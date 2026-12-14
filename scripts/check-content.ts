@@ -105,8 +105,8 @@ export function checkContent(raw: RawContent): CheckResult {
     // ends on one (a move already made in this picture), or continues an earlier arrow.
     if (fenCheck.ok) {
       const chess = new Chess(fen, { skipValidation: true });
-      const colour = flip ? 'b' : 'w';
-      const ours = (sq: string) => SQUARE.test(sq) && chess.get(sq as Parameters<Chess['get']>[0])?.color === colour;
+      const color = flip ? 'b' : 'w';
+      const ours = (sq: string) => SQUARE.test(sq) && chess.get(sq as Parameters<Chess['get']>[0])?.color === color;
       arrows.forEach(([from, to], i) => {
         const chained = arrows.slice(0, i).some(([, earlierTo]) => earlierTo === from);
         if (!ours(from) && !ours(to) && !chained) {
@@ -300,13 +300,13 @@ export function checkContent(raw: RawContent): CheckResult {
       group.ask = readerText(`${where}.ask`, g.ask);
       group.options = list(`${where}.options`, g.options).map((z, j) => {
         const w = `${where}.options[${j}]`;
-        const o = fields(w, z, ['type', 'label', 'icons'], ['square_colours']);
+        const o = fields(w, z, ['type', 'label', 'icons'], ['square_colors']);
         const type = str(`${w}.type`, o.type);
         typeExists(`${w}.type`, type);
         const opt: EndgameGroupOption = { type, label: readerText(`${w}.label`, o.label), icons: icons(`${w}.icons`, o.icons) };
-        if (o.square_colours !== undefined) {
-          opt.squareColours = strList(`${w}.square_colours`, o.square_colours).map((c) => {
-            if (c !== 'light' && c !== 'dark') fail(`${w}.square_colours`, 'use light or dark');
+        if (o.square_colors !== undefined) {
+          opt.squareColors = strList(`${w}.square_colors`, o.square_colors).map((c) => {
+            if (c !== 'light' && c !== 'dark') fail(`${w}.square_colors`, 'use light or dark');
             return c as 'light' | 'dark';
           });
         }

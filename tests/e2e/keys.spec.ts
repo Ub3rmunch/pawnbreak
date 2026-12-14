@@ -61,13 +61,13 @@ test('endgame: tapping a tile cycles 0, 1, 2, 0', async ({ page }) => {
   await expect(knight).toHaveAccessibleName(/^Your Knight\s+\(none\)$/);
 });
 
-test('endgame: bishop against bishop asks about square colours, 2 picks opposite', async ({ page }) => {
+test('endgame: bishop against bishop asks about square colors, 2 picks opposite', async ({ page }) => {
   await page.keyboard.press('e');
   await page.keyboard.press('2');
   await page.keyboard.press('6');
   await page.locator('h2').click();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog', { name: 'Are the bishops on the same colour squares?' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Are the bishops on the same color squares?' })).toBeVisible();
   await page.keyboard.press('2');
   await expect(page.locator('#trail')).toContainText('You: bishop. Them: bishop');
   await expect(verdict(page)).toContainText(/opposite/i);
@@ -95,7 +95,7 @@ test('Tab stays inside an open sheet', async ({ page }) => {
 
 test('opening: O opens the ideas, number keys pick one, M on the last goes to Middlegame', async ({ page }) => {
   await page.keyboard.press('o');
-  await expect(verdict(page)).toContainText('centre');
+  await expect(verdict(page)).toContainText('center');
   await page.keyboard.press('6');
   await expect(verdict(page)).toContainText('opening is over');
   await page.keyboard.press('m');

@@ -65,9 +65,9 @@ describe('content check', () => {
   });
 
   it('rejects unknown and missing fields', () => {
-    const errors = errorsAfter((r) => { delete r.plans['span-1.yaml'].why; r.plans['span-1.yaml'].colour = 'red'; });
+    const errors = errorsAfter((r) => { delete r.plans['span-1.yaml'].why; r.plans['span-1.yaml'].color = 'red'; });
     expect(errors).toMatch(/span-1.*missing "why"/);
-    expect(errors).toMatch(/span-1.*unknown field "colour"/);
+    expect(errors).toMatch(/span-1.*unknown field "color"/);
   });
 
   it('rejects a question answer that does not exist', () => {

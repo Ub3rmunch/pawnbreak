@@ -1,10 +1,10 @@
 # Plan "span-1". See README.md, "How to add a plan".
 id: span-1
 verdict: >-
-  With the centre pawns locked face to face, reroute pieces behind
+  With the center pawns locked face to face, reroute pieces behind
   your lines, then prepare a pawn break beside them
 why: >-
-  Locked centre pawns slow the game; slow manoeuvring and one well-
+  Locked center pawns slow the game; slow maneuvering and one well-
   timed break decide it.
 evidence: tested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-

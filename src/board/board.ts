@@ -20,11 +20,11 @@ export interface BoardOptions {
   decorative?: boolean;
 }
 
-/** Square colour follows the real square (a1 is dark), whichever side is at the bottom. */
-const squareColour = (s: Square) => ((FILES.indexOf(s[0]) + Number(s[1])) % 2 ? 'var(--sq)' : 'var(--cream)');
+/** Square color follows the real square (a1 is dark), whichever side is at the bottom. */
+const squareColor = (s: Square) => ((FILES.indexOf(s[0]) + Number(s[1])) % 2 ? 'var(--sq)' : 'var(--cream)');
 
-/** An arrow from one square centre to another: where the shaft ends, and the 3 corners of its head.
- *  The tip stops on the target square's centre; pieces are drawn on top, so they stay whole. */
+/** An arrow from one square center to another: where the shaft ends, and the 3 corners of its head.
+ *  The tip stops on the target square's center; pieces are drawn on top, so they stay whole. */
 function arrowShape([x1, y1]: number[], [x2, y2]: number[]) {
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
   const headWidth = 0.3, headLength = 0.42;
@@ -73,20 +73,20 @@ export function pawnFen(mine: Square[], theirs: Square[]): string {
 // Each mark carries --i (its turn), so the CSS can draw the plan in order (see plans.css, "Board marks").
 
 /** Four L-shaped corners just inside a square: "this square matters". Red = aim here, dark = keep it. */
-function brackets(x: number, y: number, colour: string): string {
+function brackets(x: number, y: number, color: string): string {
   const e = 0.08, l = 0.24; // inset from the square's edge, arm length
   const corner = (cx: number, cy: number, sx: number, sy: number) =>
     `M${cx + sx * l} ${cy}H${cx}V${cy + sy * l}`;
   const d = [corner(x - .5 + e, y - .5 + e, 1, 1), corner(x + .5 - e, y - .5 + e, -1, 1), corner(x - .5 + e, y + .5 - e, 1, -1), corner(x + .5 - e, y + .5 - e, -1, -1)].join('');
-  return `<path d="${d}" fill="none" stroke="${colour}" stroke-width=".08" stroke-linecap="square"/>`;
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width=".08" stroke-linecap="square"/>`;
 }
-/** Flat square tints, one solid colour per mark and square colour (see-through orange on green turns muddy). */
+/** Flat square tints, one solid color per mark and square color (see-through orange on green turns muddy). */
 const TINTS = {
   move: { light: '#ffcf80', dark: '#e0a447' },   // where an arrow lands
 };
 const tint = (x: number, y: number, kind: keyof typeof TINTS, light: boolean) =>
   `<rect x="${x - 0.5}" y="${y - 0.5}" width="1" height="1" fill="${TINTS[kind][light ? 'light' : 'dark']}"/>`;
-const isLight = (s: Square) => squareColour(s) === 'var(--cream)';
+const isLight = (s: Square) => squareColor(s) === 'var(--cream)';
 
 function arrow(a: number[], b: number[]): string {
   const { shaftEnd, head } = arrowShape(a, b);
@@ -94,12 +94,12 @@ function arrow(a: number[], b: number[]): string {
     `<polygon class="head" points="${head}" fill="var(--you)"/>`;
 }
 
-/** Letters along the bottom row and numbers down the left column, in the square's opposite colour,
+/** Letters along the bottom row and numbers down the left column, in the square's opposite color,
  *  as on chess.com, so "the c-file" or "the 7th rank" can be found on the board. */
 function coordinates(flip: boolean, low: number, high: number, pos: (s: Square) => [number, number]): string {
   const label = (s: Square, text: string, corner: 'tl' | 'br') => {
     const [x, y] = pos(s);
-    const fill = squareColour(s) === 'var(--cream)' ? 'var(--sq)' : 'var(--cream)';
+    const fill = squareColor(s) === 'var(--cream)' ? 'var(--sq)' : 'var(--cream)';
     const [tx, ty, anchor] = corner === 'tl' ? [x + 0.06, y + 0.2, 'start'] : [x + 0.94, y + 0.95, 'end'];
     return `<text x="${tx}" y="${ty}" font-size=".19" font-weight="700" fill="${fill}" text-anchor="${anchor}" font-family="'Atkinson Hyperlegible',sans-serif" aria-hidden="true">${text}</text>`;
   };
@@ -123,13 +123,13 @@ export function drawBoard(picture: Pick<BoardPicture, 'fen' | 'flip'> & Partial<
     const f = FILES.indexOf(s[0]), r = Number(s[1]);
     return picture.flip ? [7 - f, r - low] : [f, high - r];
   };
-  const centre = (s: Square) => { const [x, y] = pos(s); return [x + 0.5, y + 0.5]; };
+  const center = (s: Square) => { const [x, y] = pos(s); return [x + 0.5, y + 0.5]; };
 
   let squares = '', under = '', lines = '', pieces = '', over = '';
   for (let r = low; r <= high; r++) {
     for (let f = 0; f < 8; f++) {
       const s = FILES[f] + r, [x, y] = pos(s);
-      squares += `<rect x="${x}" y="${y}" width="1" height="1" fill="${squareColour(s)}"/>`;
+      squares += `<rect x="${x}" y="${y}" width="1" height="1" fill="${squareColor(s)}"/>`;
       if (options.highlight?.includes(s)) squares += `<rect x="${x}" y="${y}" width="1" height="1" fill="var(--you)" fill-opacity=".75"/>`;
     }
   }
@@ -142,13 +142,13 @@ export function drawBoard(picture: Pick<BoardPicture, 'fen' | 'flip'> & Partial<
   if (options.coords) over += coordinates(picture.flip, low, high, pos); // above the pieces: they sit in the corners
   const arrows = picture.arrows ?? [];
   arrows.forEach(([from, to], i) => {
-    const b = centre(to), turn = `style="--i:${i}"`;
+    const b = center(to), turn = `style="--i:${i}"`;
     under += `<g class="mk" ${turn}>${tint(b[0], b[1], 'move', isLight(to))}</g>`;
-    lines += `<g class="arr" ${turn}>${arrow(centre(from), b)}</g>`;
+    lines += `<g class="arr" ${turn}>${arrow(center(from), b)}</g>`;
     if (arrows.length > 1) over += `<g class="mk" ${turn}>${numberTag(b, i + 1)}</g>`; // numbered when there is more than one
   });
   for (const [s, kind] of picture.marks ?? []) { // targets and holds show after the arrows: corner brackets only, no tint (Ahmed)
-    const [x, y] = centre(s), turn = `style="--i:${arrows.length}"`;
+    const [x, y] = center(s), turn = `style="--i:${arrows.length}"`;
     over += `<g class="mk" ${turn}>${brackets(x, y, kind === 'target' ? 'var(--aim)' : 'var(--edge)')}</g>`;
   }
   const [fLow, fHigh] = (options.files ?? ['a', 'h']).map((f) => FILES.indexOf(f));
@@ -162,19 +162,19 @@ export function shapePicture(mine: Square[], theirs: Square[], highlightMine: bo
     { ranks: [2, 7], highlight: highlightMine ? mine : undefined, className: 'pic' });
 }
 
-/** The same pawns seen from the other side: swap colours and mirror the ranks. */
+/** The same pawns seen from the other side: swap colors and mirror the ranks. */
 export function swapSides(mine: Square[], theirs: Square[]): [Square[], Square[]] {
   const mirror = (list: Square[]) => list.map((s) => s[0] + (9 - Number(s[1])));
   return [mirror(theirs), mirror(mine)];
 }
 
 /** One piece on one square, for the home tiles. */
-/** One piece on one square. `square` is any CSS colour (home uses each phase's colour). */
+/** One piece on one square. `square` is any CSS color (home uses each phase's color). */
 export function singlePiece(code: string, square: string): string {
   return `<svg class="sq" viewBox="0 0 1 1" aria-hidden="true"><rect width="1" height="1" fill="${square}"/><use href="#p${code}" width="1" height="1"/></svg>`;
 }
 
-/** A row of black piece icons with optional square-colour swatches under them (endgame groups). */
+/** A row of black piece icons with optional square-color swatches under them (endgame groups). */
 export function pieceIcons(letters: PieceLetter[], swatches?: ('light' | 'dark')[]): string {
   const one = (k: PieceLetter, n: number) =>
     `<span class="pw"><svg viewBox="0 0 45 45" class="pc"><use href="#pb${k}"/></svg>` +

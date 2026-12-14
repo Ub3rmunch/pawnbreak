@@ -1,9 +1,9 @@
 # Plan "eg-pawns-bishop-colour". See README.md, "How to add a plan".
 id: eg-pawns-bishop-colour
 verdict: >-
-  Put your pawns on the bishop's colour so it hits nothing
+  Put your pawns on the bishop's color so it hits nothing
 why: >-
-  A bishop only sees one colour.
+  A bishop only sees one color.
 wait_if: >-
   it would leave a pawn loose
 evidence: untested   # tested | thin | untested | gap (shown in debug mode only)

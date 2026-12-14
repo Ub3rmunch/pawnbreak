@@ -1,9 +1,9 @@
 # Plan "wing-pawns-point". See README.md, "How to add a plan".
 id: wing-pawns-point
 verdict: >-
-  Closed centre: attack on the wing your pawns point to
+  Closed center: attack on the wing your pawns point to
 why: >-
-  With the centre shut, play happens on the wings, and the side that
+  With the center shut, play happens on the wings, and the side that
   is faster wins.
 wait_if: >-
   their attack on the other wing is already faster: slow it first

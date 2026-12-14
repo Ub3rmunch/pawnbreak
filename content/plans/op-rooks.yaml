@@ -2,7 +2,7 @@
 id: op-rooks
 verdict: >-
   Connect your rooks: step the queen off the back row, then bring the
-  rooks to the centre files
+  rooks to the center files
 why: >-
   Rooks do nothing while pieces stand between them. Once they see each
   other they guard each other, and they are ready for the files that

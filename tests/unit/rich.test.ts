@@ -21,11 +21,11 @@ describe('rich plan text', () => {
     const html = richText('their c-pawn', ctx);
     expect(html).toMatch(/c-<span class="tp">.*#pwP/);
   });
-  it('colours an ownerless piece by who has it', () => {
+  it('colors an ownerless piece by who has it', () => {
     expect(richText('the d-pawn', { fen: '4k3/8/8/3p4/8/8/8/4K3 w - - 0 1', youAreBlack: false })).toContain('#pbP');
   });
-  it('lights up the centre pawns', () => {
-    expect(squares(richText('your centre pawns', ctx))[0].split(' ').sort()).toEqual(['d5', 'e6']);
+  it('lights up the center pawns', () => {
+    expect(squares(richText('your center pawns', ctx))[0].split(' ').sort()).toEqual(['d5', 'e6']);
   });
   it('makes no links when the board on screen is another one', () => {
     expect(squares(richText('the c-file', { ...ctx, links: false }))).toEqual([]);
@@ -33,7 +33,7 @@ describe('rich plan text', () => {
   it('counts ranks from your side', () => {
     expect(squares(richText('Rook to the 7th rank', { youAreBlack: true }))).toEqual(['a2 b2 c2 d2 e2 f2 g2 h2']);
   });
-  it('draws pieces in the owner\'s colour, keeping the words for screen readers', () => {
+  it('draws pieces in the owner\'s color, keeping the words for screen readers', () => {
     const html = richText('Park your knight in front of their bishop', ctx);
     expect(html).toContain('#pbN');
     expect(html).toContain('#pwB');

@@ -1,11 +1,11 @@
 # Plan "q-half-centre". See README.md, "How to add a plan".
 id: q-half-centre
 verdict: >-
-  Put a rook on the centre file that holds only their pawn, and plant a
-  knight on the square your centre pawn guards
+  Put a rook on the center file that holds only their pawn, and plant a
+  knight on the square your center pawn guards
 why: >-
-  With one centre pawn each, each side gets a centre file to use. Your
-  centre pawn guards a square in the middle that their pawns can no
+  With one center pawn each, each side gets a center file to use. Your
+  center pawn guards a square in the middle that their pawns can no
   longer chase a piece from, so a knight there is strong.
 wait_if: >-
   they can trade off your knight at once: bring a second piece to back

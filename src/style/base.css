@@ -1,8 +1,8 @@
-/* Colours, type and header. The colour and size names are used everywhere: change them here. */
+/* Colors, type and header. The color and size names are used everywhere: change them here. */
 :root{color-scheme:dark;--felt:#4e6e3c;--felt2:#456334;--slab:#25291f;--slab2:#30352a;--rule:#40473a;--ink:#f3f2e8;--mute:#bcc2b1;--cream:#eeeed2;--sq:#769656;--you:#ff9f1a;--aim:#ef5148;--edge:#141a0f;
   /* Type scale: use only these sizes. Body text is m; small print s; tiny labels xs. */
   --fs-xs:13px;--fs-s:15px;--fs-m:17px;--fs-l:19px;--fs-xl:clamp(21px,1.8vw,25px);--fs-2xl:clamp(28px,3vw,36px);--fs-3xl:clamp(38px,5vw,56px);
-  /* The three phases' colours (the square behind each home tile's piece): morning, noon, evening of a game. */
+  /* The three phases' colors (the square behind each home tile's piece): morning, noon, evening of a game. */
   --opening:#f6cf57;--middlegame:#ff9f1a;--endgame:#f2836b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}

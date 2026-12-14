@@ -19,7 +19,7 @@ export function noPieces(): PieceCounts {
 export interface EndgameAnswer {
   /** The endgame type to show, or undefined when a question comes first. */
   type?: string;
-  /** Ask this group's question first (bishop against bishop: same colour or not?). */
+  /** Ask this group's question first (bishop against bishop: same color or not?). */
   askGroup?: 'bishops';
   /** Plans to put first: the material rule, when one side is 3+ points up. */
   first: string[];

@@ -3,10 +3,10 @@ id: op-castle
 verdict: >-
   Castle early, usually on the king's side
 why: >-
-  The centre files open first. A king left in the middle gets hit when
-  they do. Castling also brings a rook toward the centre.
+  The center files open first. A king left in the middle gets hit when
+  they do. Castling also brings a rook toward the center.
 wait_if: >-
-  the centre is still locked by pawns: you have a few moves to spare
+  the center is still locked by pawns: you have a few moves to spare
 evidence: untested   # tested | thin | untested | gap (shown in debug mode only)
 evidence_note: >-
   Opening principle found in every beginner book (Seirawan, Winning

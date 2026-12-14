@@ -14,7 +14,7 @@ types:
     label: My bishop vs knight
     plans: [eg-bvn-1, eg-king-middle]
   - id: bb-same
-    label: Bishops, same colour
+    label: Bishops, same color
     plans: [eg-bish-1, eg-king-middle]
   - id: bb-opp
     label: Bishops, opposite
@@ -64,16 +64,16 @@ groups:
   - id: bishops
     label: Bishops
     icons: [B, B]
-    ask: Are the bishops on the same colour squares?
+    ask: Are the bishops on the same color squares?
     options:
       - type: bb-same
-        label: Same colour
+        label: Same color
         icons: [B, B]
-        square_colours: [light, light]
+        square_colors: [light, light]
       - type: bb-opp
-        label: Opposite colours
+        label: Opposite colors
         icons: [B, B]
-        square_colours: [light, dark]
+        square_colors: [light, dark]
   - id: rooks
     label: Rooks
     icons: [R]

@@ -2,7 +2,7 @@
 id: eg-opp-1
 verdict: >-
   Opposite bishops: if you're defending, block their passed pawn on
-  your bishop's colour. If attacking, make a second passed pawn far
+  your bishop's color. If attacking, make a second passed pawn far
   from the first
 why: >-
   Opposite bishops can't fight each other, so one blocking square

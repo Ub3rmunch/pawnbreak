@@ -99,7 +99,7 @@ export function act(action: string, d: Data = {}): void {
       const noPawns = v.passer === 'NoPawns';
       const answer = resolveEndgame(v.pieces, noPawns, content);
       const label = piecesLabel(v.pieces, noPawns);
-      if (answer.askGroup) { // bishops: ask "same colour squares?" first
+      if (answer.askGroup) { // bishops: ask "same color squares?" first
         v.pending = { label, first: answer.first };
         app.sheet = { kind: 'group', group: answer.askGroup };
         focusSoon('.eopt');

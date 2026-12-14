@@ -21,7 +21,7 @@
   phase: Early middlegame
   title: no picture fits
   situation: >-
-    Move 16, Black. Doubled c-pawns, no centre pawns of yours. None of
+    Move 16, Black. Doubled c-pawns, no center pawns of yours. None of
     the 6 pictures looks right.
   answers: {centre: "Half-open", ho: "Yes", passer: "None", space: "Theirs", weak: "No"}
 
@@ -45,7 +45,7 @@
   phase: Late middlegame
   title: a pawn nobody can stop
   situation: >-
-    Move 31, Black. Your b-pawn has no pawn in front of it. The centre
+    Move 31, Black. Your b-pawn has no pawn in front of it. The center
     is locked.
   answers: {centre: "Locked", ho: "No", passer: "Mine", space: "Theirs", weak: "No"}
 

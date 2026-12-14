@@ -2,7 +2,7 @@
 # mine / theirs: the pawns in the picture, White's view. Each side lists its plans, best first (1 to 3).
 
 - id: iqp
-  label: Lone centre pawn
+  label: Lone center pawn
   mine: a2 b2 d4 f2 g2 h2
   theirs: a7 b7 e6 f7 g7 h7
   spot: >-
@@ -11,11 +11,11 @@
   sides:
     - id: iqp-own
       label: "The lone pawn is mine"
-      context: "Your lone centre pawn"
+      context: "Your lone center pawn"
       plans: [iqp-own-1, open-c-rooks]
     - id: iqp-vs
       label: "The lone pawn is theirs"
-      context: "Their lone centre pawn"
+      context: "Their lone center pawn"
       plans: [iqp-vs-1, open-c-rooks]
 
 - id: carl
@@ -59,7 +59,7 @@
       was: [fr-base, kid-space]
 
 - id: sic
-  label: Two centre pawns against one
+  label: Two center pawns against one
   mine: a3 b4 d3 e3 f2 g2 h2
   theirs: a7 b7 c7 e5 f7 g7 h7
   spot: >-
@@ -68,15 +68,15 @@
   sides:
     - id: sic
       label: "I have the two"
-      context: "You have two centre pawns, they have one"
+      context: "You have two center pawns, they have one"
       plans: [sic-1, hit-guarded-pawn]
     - id: sic-w
       label: "I have the one"
-      context: "You have one centre pawn, they have two"
+      context: "You have one center pawn, they have two"
       plans: [sic-w-1]
 
 - id: span
-  label: Locked centre pawns
+  label: Locked center pawns
   mine: a2 b2 c3 d3 e4 f2 g2 h2
   theirs: a7 b7 c7 d6 e5 f7 g7 h7
   spot: >-
@@ -85,5 +85,5 @@
   sides:
     - id: span
       label: ""
-      context: "Locked centre pawns"
+      context: "Locked center pawns"
       plans: [span-1]

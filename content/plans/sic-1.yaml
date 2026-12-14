@@ -1,10 +1,10 @@
 # Plan "sic-1". See README.md, "How to add a plan".
 id: sic-1
 verdict: >-
-  Rooks on the half-open file you own, then push your centre pawn to
+  Rooks on the half-open file you own, then push your center pawn to
   break open their side
 why: >-
-  The half-open file is your road. The centre pawn push opens it fully
+  The half-open file is your road. The center pawn push opens it fully
   and leaves their pawn on that file weak or gone.
 wait_if: >-
   the push would just lose the pawn: line up a second piece behind it

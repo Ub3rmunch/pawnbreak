@@ -87,7 +87,7 @@ export interface EndgameGroupOption {
   type: string;
   label: string;
   icons: PieceLetter[];
-  squareColours?: ('light' | 'dark')[];
+  squareColors?: ('light' | 'dark')[];
 }
 
 /** An endgame group tile. Either opens one endgame type, or asks a question first. */
